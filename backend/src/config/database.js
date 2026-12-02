@@ -2,6 +2,9 @@
 
 const mysql = require("mysql2/promise");
 
+const sslEnabled =
+  String(process.env.DB_ENABLE_SSL || "").toLowerCase() === "true";
+
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT || 3306),
@@ -13,7 +16,13 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
 
-  charset: "utf8mb4"
+  charset: "utf8mb4",
+
+  ssl: sslEnabled
+    ? {
+        minVersion: "TLSv1.2"
+      }
+    : undefined
 });
 
 async function testDatabaseConnection() {
@@ -33,6 +42,13 @@ async function testDatabaseConnection() {
       database: rows[0].databaseName,
       serverTime: rows[0].serverTime
     };
+  } catch (error) {
+    console.error(
+      "Error al conectar con la base de datos:",
+      error.message
+    );
+
+    throw error;
   } finally {
     if (connection) {
       connection.release();

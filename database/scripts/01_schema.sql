@@ -1,9 +1,4 @@
--- SGCF - esquema base verificable (14 tablas)
-CREATE DATABASE IF NOT EXISTS sgcf
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_turkish_ci;
-
-USE sgcf;
+USE test;
 
 CREATE TABLE IF NOT EXISTS rol (
   id_rol BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
