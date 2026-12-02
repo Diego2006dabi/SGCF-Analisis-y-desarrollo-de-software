@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Perfil | SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/cliente/perfil.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Portal financiero
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Principal
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./inicio.html" class="sidebar__item">
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Inicio</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./productos.html" class="sidebar__item">
+            <span class="sidebar__icon">◫</span>
+            <span class="sidebar__text">Mis productos</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./transferencias.html" class="sidebar__item">
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Transferencias</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./solicitudes.html" class="sidebar__item">
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Gestión
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./documentos.html" class="sidebar__item">
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Documentos</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./notificaciones.html" class="sidebar__item">
+            <span class="sidebar__icon">◌</span>
+            <span class="sidebar__text">Notificaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./perfil.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Perfil</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          ML
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Miguel Lopez
+          </p>
+
+          <p class="sidebar__profile-role">
+            Cliente
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            ML
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Miguel Lopez
+            </span>
+
+            <span class="navbar__user-role">
+              Cliente
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div class="profile-page">
+
+        <section class="profile-header fade-up">
+
+          <div
+            id="profileAvatar"
+            class="profile-header__avatar"
+          >
+            ML
+          </div>
+
+          <div>
+
+            <span class="badge badge-primary">
+              Perfil cliente
+            </span>
+
+            <h1
+              id="profileName"
+              class="profile-header__name"
+              style="margin-top: 10px;"
+            >
+              Miguel Lopez
+            </h1>
+
+            <p class="profile-header__meta">
+              Cliente SGCF ·
+              <span id="profileClientId">
+                CLI-001
+              </span>
+            </p>
+
+          </div>
+
+        </section>
+
+        <section class="profile-grid">
+
+          <article class="profile-card">
+
+            <h2 class="section-title">
+              Información personal
+            </h2>
+
+            <div class="profile-data">
+
+              <div class="profile-data__row">
+
+                <span class="profile-data__label">
+                  Documento
+                </span>
+
+                <strong
+                  id="profileDocument"
+                  class="profile-data__value"
+                ></strong>
+
+              </div>
+
+              <div class="profile-data__row">
+
+                <span class="profile-data__label">
+                  Correo
+                </span>
+
+                <strong
+                  id="profileEmail"
+                  class="profile-data__value"
+                ></strong>
+
+              </div>
+
+              <div class="profile-data__row">
+
+                <span class="profile-data__label">
+                  Teléfono
+                </span>
+
+                <strong
+                  id="profilePhone"
+                  class="profile-data__value"
+                ></strong>
+
+              </div>
+
+              <div class="profile-data__row">
+
+                <span class="profile-data__label">
+                  Ciudad
+                </span>
+
+                <strong
+                  id="profileCity"
+                  class="profile-data__value"
+                ></strong>
+
+              </div>
+
+              <div class="profile-data__row">
+
+                <span class="profile-data__label">
+                  Dirección
+                </span>
+
+                <strong
+                  id="profileAddress"
+                  class="profile-data__value"
+                ></strong>
+
+              </div>
+
+              <div class="profile-data__row">
+
+                <span class="profile-data__label">
+                  Cliente desde
+                </span>
+
+                <strong
+                  id="profileRegisterDate"
+                  class="profile-data__value"
+                ></strong>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <article class="profile-card">
+
+            <h2 class="section-title">
+              Seguridad
+            </h2>
+
+            <div class="profile-security">
+
+              <div class="profile-security__item">
+
+                <div>
+
+                  <p class="profile-security__title">
+                    Contraseña
+                  </p>
+
+                  <p class="profile-security__description">
+                    Actualiza tus credenciales de acceso.
+                  </p>
+
+                </div>
+
+                <button
+                  id="changePasswordButton"
+                  class="btn btn-light"
+                  type="button"
+                >
+                  Cambiar
+                </button>
+
+              </div>
+
+              <div class="profile-security__item">
+
+                <div>
+
+                  <p class="profile-security__title">
+                    Sesión
+                  </p>
+
+                  <p class="profile-security__description">
+                    Finaliza la sesión actual.
+                  </p>
+
+                </div>
+
+                <button
+                  id="logoutButton"
+                  class="btn btn-dark"
+                  type="button"
+                >
+                  Cerrar sesión
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/cliente/clientes-demo.js"></script>
+  <script src="../../js/cliente/perfil.js"></script>
+
+</body>
+</html>

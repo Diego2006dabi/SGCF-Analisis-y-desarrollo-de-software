@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Configuración interna del SGCF"
+  >
+
+  <title>Configuración | Entidad SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/entidad/configuracion.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Entidad financiera
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Operación
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./dashboard.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./clientes.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Clientes</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./solicitudes.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./evaluacion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◇</span>
+            <span class="sidebar__text">Evaluación</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./decisiones.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">✓</span>
+            <span class="sidebar__text">Decisiones</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./formalizacion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Formalización</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Seguimiento
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./operaciones.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Operaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./cartera.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">$</span>
+            <span class="sidebar__text">Cartera</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./seguridad.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">!</span>
+            <span class="sidebar__text">Seguridad</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./auditoria.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">≡</span>
+            <span class="sidebar__text">Auditoría</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Administración
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./usuarios.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">+</span>
+            <span class="sidebar__text">Usuarios</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./configuracion.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">⚙</span>
+            <span class="sidebar__text">Configuración</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          AA
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Alejandro Acosta
+          </p>
+
+          <p
+            id="sidebarUserRole"
+            class="sidebar__profile-role"
+          >
+            Administrador
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            AA
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Alejandro Acosta
+            </span>
+
+            <span
+              id="navbarUserRole"
+              class="navbar__user-role"
+            >
+              Administrador
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div class="settings-page">
+
+        <section class="settings-hero fade-up">
+
+          <span class="settings-hero__eyebrow">
+            Administración del sistema
+          </span>
+
+          <h1 class="settings-hero__title">
+            Configuración
+          </h1>
+
+          <p class="settings-hero__description">
+            Gestiona parámetros generales,
+            reglas de crédito, operaciones,
+            seguridad, cartera y notificaciones
+            internas del SGCF.
+          </p>
+
+        </section>
+
+        <section class="settings-summary">
+
+          <article class="settings-summary__item">
+
+            <p class="settings-summary__label">
+              Entidad
+            </p>
+
+            <p
+              id="summaryEntity"
+              class="settings-summary__value"
+            >
+              -
+            </p>
+
+          </article>
+
+          <article class="settings-summary__item">
+
+            <p class="settings-summary__label">
+              Rango de crédito
+            </p>
+
+            <p
+              id="summaryCreditRange"
+              class="settings-summary__value"
+            >
+              -
+            </p>
+
+          </article>
+
+          <article class="settings-summary__item">
+
+            <p class="settings-summary__label">
+              Límite de revisión
+            </p>
+
+            <p
+              id="summaryReviewLimit"
+              class="settings-summary__value"
+            >
+              -
+            </p>
+
+          </article>
+
+          <article class="settings-summary__item">
+
+            <p class="settings-summary__label">
+              Score mínimo
+            </p>
+
+            <p
+              id="summaryScore"
+              class="settings-summary__value"
+            >
+              -
+            </p>
+
+          </article>
+
+          <article class="settings-summary__item">
+
+            <p class="settings-summary__label">
+              Endeudamiento máximo
+            </p>
+
+            <p
+              id="summaryDebt"
+              class="settings-summary__value"
+            >
+              -
+            </p>
+
+          </article>
+
+          <article class="settings-summary__item">
+
+            <p class="settings-summary__label">
+              Duración de sesión
+            </p>
+
+            <p
+              id="summarySession"
+              class="settings-summary__value"
+            >
+              -
+            </p>
+
+          </article>
+
+        </section>
+
+        <div class="settings-layout">
+
+          <aside class="settings-navigation">
+
+            <div class="settings-navigation__list">
+
+              <button
+                class="settings-navigation__button is-active"
+                type="button"
+                data-settings-tab="general"
+              >
+                General
+              </button>
+
+              <button
+                class="settings-navigation__button"
+                type="button"
+                data-settings-tab="credito"
+              >
+                Crédito
+              </button>
+
+              <button
+                class="settings-navigation__button"
+                type="button"
+                data-settings-tab="operaciones"
+              >
+                Operaciones
+              </button>
+
+              <button
+                class="settings-navigation__button"
+                type="button"
+                data-settings-tab="cartera"
+              >
+                Cartera
+              </button>
+
+              <button
+                class="settings-navigation__button"
+                type="button"
+                data-settings-tab="seguridad"
+              >
+                Seguridad
+              </button>
+
+              <button
+                class="settings-navigation__button"
+                type="button"
+                data-settings-tab="notificaciones"
+              >
+                Notificaciones
+              </button>
+
+            </div>
+
+          </aside>
+
+          <div class="settings-content">
+
+            <!-- GENERAL -->
+
+            <section
+              class="settings-panel is-active"
+              data-settings-panel="general"
+            >
+
+              <article class="settings-card">
+
+                <div class="settings-card__header">
+
+                  <h2 class="settings-card__title">
+                    Configuración general
+                  </h2>
+
+                  <p class="settings-card__description">
+                    Información básica de la entidad
+                    y preferencias regionales.
+                  </p>
+
+                </div>
+
+                <div class="settings-form-grid">
+
+                  <div class="settings-field">
+
+                    <label
+                      class="settings-field__label"
+                      for="settingEntityName"
+                    >
+                      Nombre de entidad
+                    </label>
+
+                    <input
+                      id="settingEntityName"
+                      class="settings-input"
+                      type="text"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label
+                      class="settings-field__label"
+                      for="settingEntityCode"
+                    >
+                      Código
+                    </label>
+
+                    <input
+                      id="settingEntityCode"
+                      class="settings-input"
+                      type="text"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label
+                      class="settings-field__label"
+                      for="settingCurrency"
+                    >
+                      Moneda
+                    </label>
+
+                    <select
+                      id="settingCurrency"
+                      class="settings-input"
+                    >
+                      <option value="COP">
+                        COP
+                      </option>
+                    </select>
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label
+                      class="settings-field__label"
+                      for="settingTimezone"
+                    >
+                      Zona horaria
+                    </label>
+
+                    <select
+                      id="settingTimezone"
+                      class="settings-input"
+                    >
+                      <option value="America/Bogota">
+                        America/Bogota
+                      </option>
+                    </select>
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label
+                      class="settings-field__label"
+                      for="settingLanguage"
+                    >
+                      Idioma
+                    </label>
+
+                    <select
+                      id="settingLanguage"
+                      class="settings-input"
+                    >
+                      <option value="es-CO">
+                        Español · Colombia
+                      </option>
+                    </select>
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label
+                      class="settings-field__label"
+                      for="settingOperationDate"
+                    >
+                      Fecha operativa demo
+                    </label>
+
+                    <input
+                      id="settingOperationDate"
+                      class="settings-input"
+                      type="text"
+                    >
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            </section>
+
+            <!-- CREDITO -->
+
+            <section
+              class="settings-panel"
+              data-settings-panel="credito"
+            >
+
+              <article class="settings-card">
+
+                <div class="settings-card__header">
+
+                  <h2 class="settings-card__title">
+                    Parámetros de crédito
+                  </h2>
+
+                  <p class="settings-card__description">
+                    Límites y criterios generales
+                    del flujo crediticio demo.
+                  </p>
+
+                </div>
+
+                <div class="settings-form-grid">
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Monto mínimo
+                    </label>
+
+                    <input
+                      id="settingCreditMin"
+                      class="settings-input"
+                      type="number"
+                      min="0"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Monto máximo
+                    </label>
+
+                    <input
+                      id="settingCreditMax"
+                      class="settings-input"
+                      type="number"
+                      min="0"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Plazo mínimo
+                    </label>
+
+                    <input
+                      id="settingTermMin"
+                      class="settings-input"
+                      type="number"
+                      min="1"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Plazo máximo
+                    </label>
+
+                    <input
+                      id="settingTermMax"
+                      class="settings-input"
+                      type="number"
+                      min="1"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Tasa base anual
+                    </label>
+
+                    <input
+                      id="settingBaseRate"
+                      class="settings-input"
+                      type="number"
+                      min="0"
+                      step="0.1"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Endeudamiento máximo %
+                    </label>
+
+                    <input
+                      id="settingDebtMax"
+                      class="settings-input"
+                      type="number"
+                      min="1"
+                      max="100"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Score mínimo
+                    </label>
+
+                    <input
+                      id="settingScoreMin"
+                      class="settings-input"
+                      type="number"
+                      min="0"
+                      max="100"
+                    >
+
+                  </div>
+
+                </div>
+
+              </article>
+
+              <article class="settings-card">
+
+                <div class="settings-card__header">
+
+                  <h2 class="settings-card__title">
+                    Flujo obligatorio
+                  </h2>
+
+                </div>
+
+                <div class="settings-switch-list">
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+
+                      <p class="settings-switch__title">
+                        Requerir evaluación
+                      </p>
+
+                      <p class="settings-switch__description">
+                        Toda solicitud debe pasar por evaluación.
+                      </p>
+
+                    </div>
+
+                    <span class="settings-toggle">
+
+                      <input
+                        id="settingRequiresEvaluation"
+                        type="checkbox"
+                      >
+
+                      <span class="settings-toggle__track"></span>
+
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+
+                      <p class="settings-switch__title">
+                        Requerir decisión
+                      </p>
+
+                      <p class="settings-switch__description">
+                        Toda evaluación requiere resolución.
+                      </p>
+
+                    </div>
+
+                    <span class="settings-toggle">
+
+                      <input
+                        id="settingRequiresDecision"
+                        type="checkbox"
+                      >
+
+                      <span class="settings-toggle__track"></span>
+
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+
+                      <p class="settings-switch__title">
+                        Requerir formalización
+                      </p>
+
+                      <p class="settings-switch__description">
+                        Los créditos aprobados deben
+                        formalizarse antes del desembolso.
+                      </p>
+
+                    </div>
+
+                    <span class="settings-toggle">
+
+                      <input
+                        id="settingRequiresFormalization"
+                        type="checkbox"
+                      >
+
+                      <span class="settings-toggle__track"></span>
+
+                    </span>
+
+                  </label>
+
+                </div>
+
+              </article>
+
+            </section>
+
+            <!-- OPERACIONES -->
+
+            <section
+              class="settings-panel"
+              data-settings-panel="operaciones"
+            >
+
+              <article class="settings-card">
+
+                <div class="settings-card__header">
+
+                  <h2 class="settings-card__title">
+                    Límites transaccionales
+                  </h2>
+
+                </div>
+
+                <div class="settings-form-grid">
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Límite máximo de transferencia
+                    </label>
+
+                    <input
+                      id="settingTransferLimit"
+                      class="settings-input"
+                      type="number"
+                      min="0"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Umbral de revisión
+                    </label>
+
+                    <input
+                      id="settingReviewLimit"
+                      class="settings-input"
+                      type="number"
+                      min="0"
+                    >
+
+                  </div>
+
+                </div>
+
+              </article>
+
+              <article class="settings-card">
+
+                <div class="settings-card__header">
+
+                  <h2 class="settings-card__title">
+                    Operaciones habilitadas
+                  </h2>
+
+                </div>
+
+                <div class="settings-switch-list">
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Transferencias
+                      </p>
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingTransfersEnabled"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Depósitos
+                      </p>
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingDepositsEnabled"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Pagos de crédito
+                      </p>
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingCreditPaymentsEnabled"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Desembolsos
+                      </p>
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingDisbursementsEnabled"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+
+                      <p class="settings-switch__title">
+                        Revisión por monto elevado
+                      </p>
+
+                      <p class="settings-switch__description">
+                        Operaciones superiores al umbral
+                        pasan a validación.
+                      </p>
+
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingHighValueReview"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                </div>
+
+              </article>
+
+            </section>
+
+            <!-- CARTERA -->
+
+            <section
+              class="settings-panel"
+              data-settings-panel="cartera"
+            >
+
+              <article class="settings-card">
+
+                <div class="settings-card__header">
+
+                  <h2 class="settings-card__title">
+                    Reglas de cartera
+                  </h2>
+
+                </div>
+
+                <div class="settings-form-grid settings-form-grid--3">
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Días para alerta de mora
+                    </label>
+
+                    <input
+                      id="settingMoraAlertDays"
+                      class="settings-input"
+                      type="number"
+                      min="1"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Mora crítica
+                    </label>
+
+                    <input
+                      id="settingCriticalMoraDays"
+                      class="settings-input"
+                      type="number"
+                      min="1"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Aviso previo al vencimiento
+                    </label>
+
+                    <input
+                      id="settingNotifyBeforeDays"
+                      class="settings-input"
+                      type="number"
+                      min="0"
+                    >
+
+                  </div>
+
+                </div>
+
+              </article>
+
+              <article class="settings-card">
+
+                <div class="settings-switch-list">
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+
+                      <p class="settings-switch__title">
+                        Marcar cuota vencida automáticamente
+                      </p>
+
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingAutoOverdue"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+
+                      <p class="settings-switch__title">
+                        Permitir pagos parciales
+                      </p>
+
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingPartialPayments"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                </div>
+
+              </article>
+
+            </section>
+
+            <!-- SEGURIDAD -->
+
+            <section
+              class="settings-panel"
+              data-settings-panel="seguridad"
+            >
+
+              <article class="settings-card">
+
+                <div class="settings-card__header">
+
+                  <h2 class="settings-card__title">
+                    Seguridad de acceso
+                  </h2>
+
+                </div>
+
+                <div class="settings-form-grid settings-form-grid--3">
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Intentos de login
+                    </label>
+
+                    <input
+                      id="settingLoginAttempts"
+                      class="settings-input"
+                      type="number"
+                      min="1"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Minutos de bloqueo
+                    </label>
+
+                    <input
+                      id="settingLockMinutes"
+                      class="settings-input"
+                      type="number"
+                      min="1"
+                    >
+
+                  </div>
+
+                  <div class="settings-field">
+
+                    <label class="settings-field__label">
+                      Duración de sesión
+                    </label>
+
+                    <input
+                      id="settingSessionDuration"
+                      class="settings-input"
+                      type="number"
+                      min="5"
+                    >
+
+                  </div>
+
+                </div>
+
+              </article>
+
+              <article class="settings-card">
+
+                <div class="settings-switch-list">
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Doble validación interna
+                      </p>
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingDoubleValidation"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Cerrar sesión por inactividad
+                      </p>
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingIdleLogout"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Registrar auditoría
+                      </p>
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingAuditEnabled"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                  <label class="settings-switch">
+
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Revisión de alertas
+                      </p>
+                    </div>
+
+                    <span class="settings-toggle">
+                      <input
+                        id="settingAlertReview"
+                        type="checkbox"
+                      >
+                      <span class="settings-toggle__track"></span>
+                    </span>
+
+                  </label>
+
+                </div>
+
+              </article>
+
+            </section>
+
+            <!-- NOTIFICACIONES -->
+
+            <section
+              class="settings-panel"
+              data-settings-panel="notificaciones"
+            >
+
+              <article class="settings-card">
+
+                <div class="settings-card__header">
+
+                  <h2 class="settings-card__title">
+                    Notificaciones automáticas
+                  </h2>
+
+                  <p class="settings-card__description">
+                    Define qué eventos generan
+                    notificaciones dentro del SGCF.
+                  </p>
+
+                </div>
+
+                <div class="settings-switch-list">
+
+                  <label class="settings-switch">
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Solicitud creada
+                      </p>
+                    </div>
+                    <span class="settings-toggle">
+                      <input id="notifyRequestCreated" type="checkbox">
+                      <span class="settings-toggle__track"></span>
+                    </span>
+                  </label>
+
+                  <label class="settings-switch">
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Solicitud evaluada
+                      </p>
+                    </div>
+                    <span class="settings-toggle">
+                      <input id="notifyEvaluation" type="checkbox">
+                      <span class="settings-toggle__track"></span>
+                    </span>
+                  </label>
+
+                  <label class="settings-switch">
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Decisión registrada
+                      </p>
+                    </div>
+                    <span class="settings-toggle">
+                      <input id="notifyDecision" type="checkbox">
+                      <span class="settings-toggle__track"></span>
+                    </span>
+                  </label>
+
+                  <label class="settings-switch">
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Crédito desembolsado
+                      </p>
+                    </div>
+                    <span class="settings-toggle">
+                      <input id="notifyDisbursement" type="checkbox">
+                      <span class="settings-toggle__track"></span>
+                    </span>
+                  </label>
+
+                  <label class="settings-switch">
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Cuota próxima a vencer
+                      </p>
+                    </div>
+                    <span class="settings-toggle">
+                      <input id="notifyUpcomingInstallment" type="checkbox">
+                      <span class="settings-toggle__track"></span>
+                    </span>
+                  </label>
+
+                  <label class="settings-switch">
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Cuota vencida
+                      </p>
+                    </div>
+                    <span class="settings-toggle">
+                      <input id="notifyOverdueInstallment" type="checkbox">
+                      <span class="settings-toggle__track"></span>
+                    </span>
+                  </label>
+
+                  <label class="settings-switch">
+                    <div class="settings-switch__content">
+                      <p class="settings-switch__title">
+                        Alerta de seguridad
+                      </p>
+                    </div>
+                    <span class="settings-toggle">
+                      <input id="notifySecurityAlert" type="checkbox">
+                      <span class="settings-toggle__track"></span>
+                    </span>
+                  </label>
+
+                </div>
+
+              </article>
+
+            </section>
+
+          </div>
+
+        </div>
+
+        <div
+          id="settingsFeedback"
+          class="settings-feedback"
+        ></div>
+
+        <section class="settings-actions">
+
+          <button
+            id="restoreSettingsButton"
+            class="btn btn-light"
+            type="button"
+          >
+            Restaurar valores demo
+          </button>
+
+          <button
+            id="saveSettingsButton"
+            class="btn btn-primary"
+            type="button"
+          >
+            Guardar configuración
+          </button>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/entidad/entidad-demo.js"></script>
+  <script src="../../js/entidad/configuracion-demo.js"></script>
+  <script src="../../js/entidad/configuracion.js"></script>
+
+</body>
+</html>

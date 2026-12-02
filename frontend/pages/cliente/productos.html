@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Mis productos financieros - SGCF"
+  >
+
+  <title>Mis productos | SGCF</title>
+
+  <link
+    rel="stylesheet"
+    href="../../css/global.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../css/layout.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../css/components.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../css/animations.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../css/responsive.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../../css/cliente/productos.css"
+  >
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Portal financiero
+          </span>
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+        aria-label="Contraer menú"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Principal
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./inicio.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">
+              ◈
+            </span>
+
+            <span class="sidebar__text">
+              Inicio
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./productos.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">
+              ◫
+            </span>
+
+            <span class="sidebar__text">
+              Mis productos
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./transferencias.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">
+              ⇄
+            </span>
+
+            <span class="sidebar__text">
+              Transferencias
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./solicitudes.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">
+              ◉
+            </span>
+
+            <span class="sidebar__text">
+              Solicitudes
+            </span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Gestión
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./documentos.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">
+              □
+            </span>
+
+            <span class="sidebar__text">
+              Documentos
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./notificaciones.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">
+              ◌
+            </span>
+
+            <span class="sidebar__text">
+              Notificaciones
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./perfil.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">
+              ◎
+            </span>
+
+            <span class="sidebar__text">
+              Perfil
+            </span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          ML
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Miguel Lopez
+          </p>
+
+          <p class="sidebar__profile-role">
+            Cliente
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+          aria-label="Abrir menú"
+        >
+          ☰
+        </button>
+
+        <div class="navbar__search">
+
+          <span class="navbar__search-icon">
+            ⌕
+          </span>
+
+          <input
+            type="search"
+            placeholder="Buscar productos..."
+          >
+
+        </div>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <button
+          class="navbar__action"
+          type="button"
+          aria-label="Notificaciones"
+        >
+          ♢
+
+          <span
+            class="navbar__notification-dot"
+          ></span>
+        </button>
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            ML
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Miguel Lopez
+            </span>
+
+            <span class="navbar__user-role">
+              Cliente
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div class="products-page">
+
+        <section class="products-hero fade-up">
+
+          <span class="badge badge-primary">
+            Productos financieros
+          </span>
+
+          <h1 class="products-hero__title">
+            Tus productos,
+            <span id="productsWelcomeName">
+              Miguel
+            </span>
+          </h1>
+
+          <p class="products-hero__description">
+            Consulta tus cuentas, tarjetas y créditos
+            desde un solo lugar.
+          </p>
+
+        </section>
+
+        <section
+          id="productsSummary"
+          class="products-summary"
+        ></section>
+
+        <section class="products-toolbar">
+
+          <div class="products-filters">
+
+            <button
+              class="products-filter is-active"
+              type="button"
+              data-product-filter="todos"
+            >
+              Todos
+            </button>
+
+            <button
+              class="products-filter"
+              type="button"
+              data-product-filter="cuenta"
+            >
+              Cuentas
+            </button>
+
+            <button
+              class="products-filter"
+              type="button"
+              data-product-filter="tarjeta"
+            >
+              Tarjetas
+            </button>
+
+            <button
+              class="products-filter"
+              type="button"
+              data-product-filter="prestamo"
+            >
+              Créditos
+            </button>
+
+          </div>
+
+          <a
+            href="./solicitudes.html"
+            class="btn btn-primary"
+          >
+            + Solicitar producto
+          </a>
+
+        </section>
+
+        <section
+          id="productsGrid"
+          class="products-grid"
+        ></section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script
+    src="../../js/components/sidebar.js"
+  ></script>
+
+  <script
+    src="../../js/cliente/clientes-demo.js"
+  ></script>
+
+  <script
+    src="../../js/cliente/productos.js"
+  ></script>
+
+</body>
+</html>

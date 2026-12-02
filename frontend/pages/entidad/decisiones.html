@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Decisiones de crédito SGCF"
+  >
+
+  <title>Decisiones | Entidad SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/entidad/decisiones.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Entidad financiera
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+        aria-label="Contraer menú"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Operación
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./dashboard.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./clientes.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Clientes</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./solicitudes.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./evaluacion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◇</span>
+            <span class="sidebar__text">Evaluación</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./decisiones.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">✓</span>
+            <span class="sidebar__text">Decisiones</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./formalizacion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Formalización</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Seguimiento
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./operaciones.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Operaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./cartera.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">$</span>
+            <span class="sidebar__text">Cartera</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./seguridad.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">!</span>
+            <span class="sidebar__text">Seguridad</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./auditoria.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">≡</span>
+            <span class="sidebar__text">Auditoría</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Administración
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./usuarios.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">+</span>
+            <span class="sidebar__text">Usuarios</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./configuracion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">⚙</span>
+            <span class="sidebar__text">Configuración</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          AA
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Alejandro Acosta
+          </p>
+
+          <p
+            id="sidebarUserRole"
+            class="sidebar__profile-role"
+          >
+            Administrador
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+          aria-label="Abrir menú"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            AA
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Alejandro Acosta
+            </span>
+
+            <span
+              id="navbarUserRole"
+              class="navbar__user-role"
+            >
+              Administrador
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div
+        id="decisionContent"
+        class="decision-page"
+      >
+
+        <section class="decision-hero fade-up">
+
+          <div class="decision-hero__content">
+
+            <span class="decision-hero__eyebrow">
+              Resolución de crédito
+            </span>
+
+            <p
+              id="decisionRequestId"
+              class="decision-hero__request"
+            >
+              SOL-0001
+            </p>
+
+            <h1
+              id="decisionTitle"
+              class="decision-hero__title"
+            >
+              Crédito personal
+            </h1>
+
+            <p
+              id="decisionClient"
+              class="decision-hero__client"
+            >
+              Juliana Perez · CLI-002
+            </p>
+
+            <p
+              id="decisionAmount"
+              class="decision-hero__amount"
+            >
+              $15.000.000
+            </p>
+
+          </div>
+
+          <div class="decision-hero__side">
+
+            <span
+              id="decisionStatus"
+              class="badge badge-info"
+            >
+              PENDIENTE
+            </span>
+
+            <span
+              id="decisionRisk"
+              class="badge badge-warning"
+            >
+              Riesgo MEDIO
+            </span>
+
+          </div>
+
+        </section>
+
+        <section class="decision-summary">
+
+          <article class="decision-summary__item">
+
+            <p class="decision-summary__label">
+              Score
+            </p>
+
+            <p
+              id="decisionScore"
+              class="decision-summary__value"
+            >
+              0/100
+            </p>
+
+          </article>
+
+          <article class="decision-summary__item">
+
+            <p class="decision-summary__label">
+              Monto recomendado
+            </p>
+
+            <p
+              id="decisionRecommendedAmount"
+              class="decision-summary__value"
+            >
+              $0
+            </p>
+
+          </article>
+
+          <article class="decision-summary__item">
+
+            <p class="decision-summary__label">
+              Plazo recomendado
+            </p>
+
+            <p
+              id="decisionRecommendedTerm"
+              class="decision-summary__value"
+            >
+              -
+            </p>
+
+          </article>
+
+          <article class="decision-summary__item">
+
+            <p class="decision-summary__label">
+              Responsable
+            </p>
+
+            <p
+              id="decisionResponsible"
+              class="decision-summary__value"
+            >
+              -
+            </p>
+
+          </article>
+
+        </section>
+
+        <section class="decision-grid">
+
+          <div>
+
+            <article class="decision-card">
+
+              <h2 class="section-title">
+                Resumen de evaluación
+              </h2>
+
+              <p class="section-description">
+                Información técnica utilizada
+                como soporte para la decisión.
+              </p>
+
+              <div
+                id="decisionEvaluation"
+                class="decision-evaluation"
+              ></div>
+
+            </article>
+
+            <article
+              class="decision-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Registrar decisión
+              </h2>
+
+              <p class="section-description">
+                Define la resolución formal
+                de la solicitud.
+              </p>
+
+              <form
+                id="decisionForm"
+                class="decision-form"
+              >
+
+                <div>
+
+                  <label class="form-label">
+                    Decisión
+                  </label>
+
+                  <div class="decision-options">
+
+                    <label
+                      class="
+                        decision-option
+                        decision-option--approved
+                      "
+                    >
+
+                      <input
+                        type="radio"
+                        name="creditDecision"
+                        value="APROBADA"
+                      >
+
+                      <span class="decision-option__icon">
+                        ✓
+                      </span>
+
+                      <span class="decision-option__title">
+                        Aprobar
+                      </span>
+
+                      <span class="decision-option__description">
+                        La solicitud cumple las
+                        condiciones para continuar.
+                      </span>
+
+                    </label>
+
+                    <label
+                      class="
+                        decision-option
+                        decision-option--conditional
+                      "
+                    >
+
+                      <input
+                        type="radio"
+                        name="creditDecision"
+                        value="APROBADA_CON_CONDICIONES"
+                      >
+
+                      <span class="decision-option__icon">
+                        !
+                      </span>
+
+                      <span class="decision-option__title">
+                        Condicionada
+                      </span>
+
+                      <span class="decision-option__description">
+                        La aprobación requiere
+                        condiciones adicionales.
+                      </span>
+
+                    </label>
+
+                    <label
+                      class="
+                        decision-option
+                        decision-option--rejected
+                      "
+                    >
+
+                      <input
+                        type="radio"
+                        name="creditDecision"
+                        value="RECHAZADA"
+                      >
+
+                      <span class="decision-option__icon">
+                        ×
+                      </span>
+
+                      <span class="decision-option__title">
+                        Rechazar
+                      </span>
+
+                      <span class="decision-option__description">
+                        La solicitud no continuará
+                        a formalización.
+                      </span>
+
+                    </label>
+
+                  </div>
+
+                </div>
+
+                <div class="decision-form__grid">
+
+                  <div class="form-group">
+
+                    <label
+                      class="form-label"
+                      for="authorizedAmount"
+                    >
+                      Monto autorizado
+                    </label>
+
+                    <input
+                      id="authorizedAmount"
+                      class="form-control"
+                      type="number"
+                      min="0"
+                      step="100000"
+                    >
+
+                  </div>
+
+                  <div class="form-group">
+
+                    <label
+                      class="form-label"
+                      for="authorizedTerm"
+                    >
+                      Plazo autorizado
+                    </label>
+
+                    <select
+                      id="authorizedTerm"
+                      class="form-control"
+                    >
+
+                      <option value="">
+                        Selecciona
+                      </option>
+
+                      <option value="12">
+                        12 meses
+                      </option>
+
+                      <option value="18">
+                        18 meses
+                      </option>
+
+                      <option value="24">
+                        24 meses
+                      </option>
+
+                      <option value="36">
+                        36 meses
+                      </option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
+                <div
+                  id="decisionConditionsSection"
+                  class="decision-conditions"
+                >
+
+                  <div class="form-group">
+
+                    <label
+                      class="form-label"
+                      for="decisionConditions"
+                    >
+                      Condiciones de aprobación
+                    </label>
+
+                    <textarea
+                      id="decisionConditions"
+                      class="form-control"
+                      rows="4"
+                      maxlength="1000"
+                      placeholder="Ej. Presentar documento adicional antes de formalizar..."
+                    ></textarea>
+
+                  </div>
+
+                </div>
+
+                <div class="form-group">
+
+                  <label
+                    class="form-label"
+                    for="decisionBasis"
+                  >
+                    Fundamento de la decisión
+                  </label>
+
+                  <textarea
+                    id="decisionBasis"
+                    class="form-control"
+                    rows="5"
+                    maxlength="1500"
+                    placeholder="Describe las razones que sustentan la resolución..."
+                  ></textarea>
+
+                </div>
+
+                <div
+                  id="decisionFeedback"
+                  class="decision-feedback"
+                ></div>
+
+                <div class="decision-actions">
+
+                  <button
+                    class="btn btn-primary"
+                    type="submit"
+                  >
+                    Registrar decisión
+                  </button>
+
+                  <button
+                    id="backToEvaluationButton"
+                    class="btn btn-light"
+                    type="button"
+                  >
+                    Volver a evaluación
+                  </button>
+
+                </div>
+
+              </form>
+
+            </article>
+
+            <section
+              id="decisionResult"
+              class="decision-result"
+              style="margin-top: 22px;"
+            ></section>
+
+          </div>
+
+          <div>
+
+            <article class="decision-card">
+
+              <h2 class="section-title">
+                Historial
+              </h2>
+
+              <p class="section-description">
+                Trazabilidad del proceso.
+              </p>
+
+              <div
+                id="decisionHistory"
+                class="decision-history"
+              ></div>
+
+            </article>
+
+            <article
+              class="decision-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Accesos
+              </h2>
+
+              <div
+                class="flex flex-column gap-3"
+                style="margin-top: 18px;"
+              >
+
+                <button
+                  id="viewDecisionClientButton"
+                  class="btn btn-light"
+                  type="button"
+                >
+                  Ver Perfil 360°
+                </button>
+
+                <a
+                  href="./solicitud-detalle.html"
+                  class="btn btn-light"
+                >
+                  Ver detalle de solicitud
+                </a>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/entidad/entidad-demo.js"></script>
+  <script src="../../js/entidad/evaluaciones-demo.js"></script>
+  <script src="../../js/entidad/decisiones-demo.js"></script>
+  <script src="../../js/entidad/decisiones.js"></script>
+
+</body>
+</html>

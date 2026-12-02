@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Notificaciones | SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/cliente/inicio.css">
+  <link rel="stylesheet" href="../../css/cliente/notificaciones.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Portal financiero
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Principal
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./inicio.html" class="sidebar__item">
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Inicio</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./productos.html" class="sidebar__item">
+            <span class="sidebar__icon">◫</span>
+            <span class="sidebar__text">Mis productos</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./transferencias.html" class="sidebar__item">
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Transferencias</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./solicitudes.html" class="sidebar__item">
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Gestión
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./documentos.html" class="sidebar__item">
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Documentos</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./notificaciones.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">◌</span>
+            <span class="sidebar__text">Notificaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./perfil.html" class="sidebar__item">
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Perfil</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          ML
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Miguel Lopez
+          </p>
+
+          <p class="sidebar__profile-role">
+            Cliente
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <button
+          class="navbar__action"
+          type="button"
+        >
+          ♢
+        </button>
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            ML
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Miguel Lopez
+            </span>
+
+            <span class="navbar__user-role">
+              Cliente
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div class="notifications-page">
+
+        <section class="notifications-hero fade-up">
+
+          <span class="badge badge-primary">
+            Centro de notificaciones
+          </span>
+
+          <h1 class="notifications-hero__title">
+            Notificaciones
+          </h1>
+
+          <p class="page-subtitle">
+            Consulta novedades sobre tus productos,
+            solicitudes y operaciones.
+          </p>
+
+        </section>
+
+        <section
+          id="notificationsList"
+          class="notifications-list"
+        ></section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/cliente/clientes-demo.js"></script>
+  <script src="../../js/cliente/notificaciones.js"></script>
+
+</body>
+</html>

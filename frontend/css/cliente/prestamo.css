@@ -1,0 +1,295 @@
+.loan-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.loan-hero {
+  position: relative;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(280px, 0.6fr);
+
+  gap: 24px;
+
+  padding: 30px;
+
+  overflow: hidden;
+
+  border-radius: 28px;
+
+  background:
+    radial-gradient(
+      circle at 88% 8%,
+      rgba(126, 242, 154, 0.17),
+      transparent 26%
+    ),
+    linear-gradient(
+      145deg,
+      #111318 0%,
+      #1d2030 55%,
+      #302568 100%
+    );
+
+  color: var(--color-white);
+
+  box-shadow: var(--shadow-lg);
+}
+
+.loan-hero__eyebrow {
+  color: var(--color-secondary);
+
+  font-size: 0.76rem;
+  font-weight: var(--font-weight-bold);
+
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.loan-hero__title {
+  margin-top: 10px;
+
+  font-size: clamp(2rem, 4vw, 3rem);
+
+  letter-spacing: -0.05em;
+}
+
+.loan-hero__balance {
+  margin-top: 26px;
+
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: var(--font-weight-extrabold);
+
+  letter-spacing: -0.06em;
+}
+
+.loan-hero__label {
+  margin-top: 4px;
+
+  color: rgba(255, 255, 255, 0.52);
+
+  font-size: 0.78rem;
+}
+
+.loan-hero__action {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  position: relative;
+  z-index: 2;
+}
+
+.loan-hero__action .btn-light {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.loan-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.loan-summary__item {
+  padding: 20px;
+
+  border: 1px solid var(--border-color-soft);
+  border-radius: 18px;
+
+  background: var(--color-white);
+
+  box-shadow: var(--shadow-xs);
+}
+
+.loan-summary__label {
+  color: var(--text-secondary);
+
+  font-size: 0.7rem;
+}
+
+.loan-summary__value {
+  margin-top: 8px;
+
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.loan-next-payment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 22px;
+
+  padding: 26px;
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(126, 242, 154, 0.17),
+      rgba(255, 255, 255, 0.98)
+    );
+
+  border: 1px solid rgba(126, 242, 154, 0.25);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.loan-next-payment__value {
+  margin-top: 7px;
+
+  font-size: 2rem;
+  font-weight: var(--font-weight-extrabold);
+
+  letter-spacing: -0.04em;
+}
+
+.loan-tabs {
+  display: flex;
+
+  gap: 8px;
+
+  overflow-x: auto;
+}
+
+.loan-tab {
+  min-height: 42px;
+
+  padding: 0 16px;
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+
+  background: var(--color-white);
+  color: var(--text-secondary);
+
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+
+  white-space: nowrap;
+}
+
+.loan-tab.is-active {
+  border-color: var(--color-primary);
+
+  background: var(--color-primary);
+  color: var(--color-white);
+
+  box-shadow: var(--shadow-primary);
+}
+
+.loan-panel {
+  display: none;
+}
+
+.loan-panel.is-active {
+  display: block;
+
+  animation: fadeUp 0.35s ease both;
+}
+
+.loan-table-wrapper {
+  overflow-x: auto;
+}
+
+.loan-table {
+  width: 100%;
+}
+
+.loan-table th,
+.loan-table td {
+  padding: 15px 16px;
+
+  border-bottom: 1px solid var(--border-color-soft);
+
+  text-align: left;
+
+  white-space: nowrap;
+}
+
+.loan-table th {
+  color: var(--text-muted);
+
+  font-size: 0.68rem;
+
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.loan-table td {
+  font-size: 0.78rem;
+}
+
+.loan-progress {
+  margin-top: 20px;
+}
+
+.loan-progress__track {
+  width: 100%;
+  height: 10px;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-pill);
+
+  background: var(--color-primary-soft);
+}
+
+.loan-progress__bar {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: var(--gradient-secondary);
+}
+
+.loan-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 70px 24px;
+
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .loan-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .loan-next-payment {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .loan-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-hero {
+    padding: 22px;
+  }
+
+  .loan-hero__action .btn {
+    width: 100%;
+  }
+}

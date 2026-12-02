@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Detalle solicitud | Entidad SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/entidad/solicitud-detalle.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Entidad financiera
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Operación
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./dashboard.html" class="sidebar__item">
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./clientes.html" class="sidebar__item">
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Clientes</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./solicitudes.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./evaluacion.html" class="sidebar__item">
+            <span class="sidebar__icon">◇</span>
+            <span class="sidebar__text">Evaluación</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./decisiones.html" class="sidebar__item">
+            <span class="sidebar__icon">✓</span>
+            <span class="sidebar__text">Decisiones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./formalizacion.html" class="sidebar__item">
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Formalización</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Seguimiento
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./operaciones.html" class="sidebar__item">
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Operaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./cartera.html" class="sidebar__item">
+            <span class="sidebar__icon">$</span>
+            <span class="sidebar__text">Cartera</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./seguridad.html" class="sidebar__item">
+            <span class="sidebar__icon">!</span>
+            <span class="sidebar__text">Seguridad</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./auditoria.html" class="sidebar__item">
+            <span class="sidebar__icon">≡</span>
+            <span class="sidebar__text">Auditoría</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          AA
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Alejandro Acosta
+          </p>
+
+          <p
+            id="sidebarUserRole"
+            class="sidebar__profile-role"
+          >
+            Administrador
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            AA
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Alejandro Acosta
+            </span>
+
+            <span
+              id="navbarUserRole"
+              class="navbar__user-role"
+            >
+              Administrador
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div
+        id="entityRequestDetailContent"
+        class="entity-request-detail-page"
+      >
+
+        <a
+          href="./solicitudes.html"
+          class="btn btn-light"
+          style="align-self: flex-start;"
+        >
+          ← Volver a solicitudes
+        </a>
+
+        <section
+          class="entity-request-detail-hero fade-up"
+        >
+
+          <div
+            class="entity-request-detail-hero__content"
+          >
+
+            <p
+              id="entityRequestId"
+              class="entity-request-detail-hero__id"
+            >
+              SOL-0001
+            </p>
+
+            <h1
+              id="entityRequestTitle"
+              class="entity-request-detail-hero__title"
+            >
+              Crédito personal
+            </h1>
+
+            <p
+              id="entityRequestClient"
+              class="entity-request-detail-hero__client"
+            >
+              Juliana Perez · CLI-002
+            </p>
+
+            <p
+              id="entityRequestAmount"
+              class="entity-request-detail-hero__amount"
+            >
+              $15.000.000
+            </p>
+
+          </div>
+
+          <div
+            class="entity-request-detail-hero__side"
+          >
+
+            <span
+              id="entityRequestStatus"
+              class="badge badge-info"
+            >
+              Evaluación de riesgo
+            </span>
+
+            <span
+              id="entityRequestRisk"
+              class="badge badge-warning"
+            >
+              Riesgo MEDIO
+            </span>
+
+          </div>
+
+        </section>
+
+        <section
+          class="entity-request-detail-kpis"
+        >
+
+          <article
+            class="entity-request-detail-kpi"
+          >
+
+            <p
+              class="entity-request-detail-kpi__label"
+            >
+              Responsable
+            </p>
+
+            <p
+              id="entityRequestResponsible"
+              class="entity-request-detail-kpi__value"
+            >
+              -
+            </p>
+
+          </article>
+
+          <article
+            class="entity-request-detail-kpi"
+          >
+
+            <p
+              class="entity-request-detail-kpi__label"
+            >
+              Fecha solicitud
+            </p>
+
+            <p
+              id="entityRequestDate"
+              class="entity-request-detail-kpi__value"
+            >
+              -
+            </p>
+
+          </article>
+
+          <article
+            class="entity-request-detail-kpi"
+          >
+
+            <p
+              class="entity-request-detail-kpi__label"
+            >
+              Productos cliente
+            </p>
+
+            <p
+              id="entityRequestClientProducts"
+              class="entity-request-detail-kpi__value"
+            >
+              0
+            </p>
+
+          </article>
+
+          <article
+            class="entity-request-detail-kpi"
+          >
+
+            <p
+              class="entity-request-detail-kpi__label"
+            >
+              Alertas activas
+            </p>
+
+            <p
+              id="entityRequestClientAlerts"
+              class="entity-request-detail-kpi__value"
+            >
+              0
+            </p>
+
+          </article>
+
+        </section>
+
+        <section
+          class="entity-request-detail-grid"
+        >
+
+          <div>
+
+            <article class="entity-request-card">
+
+              <h2 class="section-title">
+                Información de la solicitud
+              </h2>
+
+              <div
+                id="entityRequestGeneralData"
+                class="entity-request-data"
+              ></div>
+
+            </article>
+
+            <article
+              class="entity-request-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Proceso
+              </h2>
+
+              <p class="section-description">
+                Estado interno del flujo de crédito.
+              </p>
+
+              <div
+                id="entityRequestProcess"
+                class="entity-request-process"
+              ></div>
+
+            </article>
+
+          </div>
+
+          <div>
+
+            <article class="entity-request-card">
+
+              <h2 class="section-title">
+                Cliente
+              </h2>
+
+              <div
+                id="entityRequestClientData"
+                class="entity-request-data"
+              ></div>
+
+              <button
+                id="viewRequestClientButton"
+                class="btn btn-light w-full"
+                type="button"
+                style="margin-top: 20px;"
+              >
+                Ver Perfil 360°
+              </button>
+
+            </article>
+
+            <article
+              class="entity-request-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Documentos
+              </h2>
+
+              <div
+                id="entityRequestDocuments"
+                class="entity-request-documents"
+              ></div>
+
+            </article>
+
+            <article
+              class="entity-request-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Acciones
+              </h2>
+
+              <div class="entity-request-actions">
+
+                <button
+                  id="goToEvaluationButton"
+                  class="btn btn-primary"
+                  type="button"
+                >
+                  Continuar a evaluación
+                </button>
+
+                <button
+                  class="btn btn-light"
+                  type="button"
+                >
+                  Solicitar información
+                </button>
+
+                <button
+                  class="btn btn-light"
+                  type="button"
+                >
+                  Reasignar responsable
+                </button>
+
+              </div>
+
+              <div class="entity-request-note">
+                Estas acciones se encuentran
+                preparadas visualmente. Su ejecución
+                real se conectará al backend en la
+                etapa de integración.
+              </div>
+
+            </article>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/entidad/entidad-demo.js"></script>
+  <script src="../../js/entidad/solicitud-detalle.js"></script>
+
+</body>
+</html>

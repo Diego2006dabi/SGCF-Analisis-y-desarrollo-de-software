@@ -1,0 +1,626 @@
+.formalization-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.formalization-hero {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  overflow: hidden;
+
+  padding: 30px;
+
+  border-radius: 26px;
+
+  background:
+    radial-gradient(
+      circle at 88% 10%,
+      rgba(126, 242, 154, 0.18),
+      transparent 26%
+    ),
+    linear-gradient(
+      145deg,
+      #111318 0%,
+      #1a1d28 55%,
+      #30246a 100%
+    );
+
+  color: var(--color-white);
+
+  box-shadow: var(--shadow-lg);
+}
+
+.formalization-hero::after {
+  content: "";
+
+  position: absolute;
+
+  right: -90px;
+  bottom: -130px;
+
+  width: 310px;
+  height: 310px;
+
+  border-radius: 50%;
+
+  background: rgba(108, 77, 255, 0.13);
+
+  pointer-events: none;
+}
+
+.formalization-hero__content,
+.formalization-hero__side {
+  position: relative;
+  z-index: 2;
+}
+
+.formalization-hero__eyebrow {
+  color: var(--color-secondary);
+
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.formalization-hero__request {
+  margin-top: 12px;
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-size: 0.7rem;
+}
+
+.formalization-hero__title {
+  margin-top: 7px;
+
+  font-size: clamp(2rem, 4vw, 3rem);
+
+  letter-spacing: -0.05em;
+}
+
+.formalization-hero__client {
+  margin-top: 7px;
+
+  color: rgba(255, 255, 255, 0.58);
+
+  font-size: 0.8rem;
+}
+
+.formalization-hero__amount {
+  margin-top: 24px;
+
+  font-size: clamp(2.4rem, 5vw, 3.9rem);
+  font-weight: var(--font-weight-extrabold);
+
+  letter-spacing: -0.06em;
+}
+
+.formalization-hero__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  gap: 10px;
+}
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+.formalization-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.formalization-summary__item {
+  padding: 20px;
+
+  border: 1px solid var(--border-color-soft);
+  border-radius: 18px;
+
+  background: var(--color-white);
+
+  box-shadow: var(--shadow-xs);
+}
+
+.formalization-summary__label {
+  color: var(--text-secondary);
+
+  font-size: 0.7rem;
+}
+
+.formalization-summary__value {
+  margin-top: 8px;
+
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-bold);
+
+  letter-spacing: -0.03em;
+}
+
+/* =========================================
+   MAIN GRID
+========================================= */
+
+.formalization-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.35fr)
+    minmax(320px, 0.65fr);
+
+  gap: 22px;
+}
+
+.formalization-card {
+  padding: 24px;
+
+  border: 1px solid var(--border-color-soft);
+  border-radius: 22px;
+
+  background: var(--color-white);
+
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   STEPS
+========================================= */
+
+.formalization-process {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.formalization-step {
+  position: relative;
+
+  padding: 18px;
+
+  border: 1px solid var(--border-color-soft);
+  border-radius: 17px;
+
+  background: var(--bg-main);
+}
+
+.formalization-step.is-complete {
+  border-color: rgba(73, 209, 109, 0.22);
+
+  background: var(--success-soft);
+}
+
+.formalization-step.is-current {
+  border-color: var(--color-primary);
+
+  background: var(--color-primary-soft);
+
+  box-shadow:
+    0 0 0 4px rgba(108, 77, 255, 0.06);
+}
+
+.formalization-step__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  margin-bottom: 12px;
+
+  border-radius: 10px;
+
+  background: var(--color-white);
+  color: var(--color-primary);
+
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.formalization-step.is-complete
+.formalization-step__number {
+  background: var(--color-secondary);
+  color: var(--color-black);
+}
+
+.formalization-step__title {
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.formalization-step__description {
+  margin-top: 5px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.67rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   CHECKLIST
+========================================= */
+
+.formalization-checklist {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.formalization-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  padding: 15px;
+
+  border: 1px solid var(--border-color-soft);
+  border-radius: 15px;
+
+  background: var(--bg-main);
+}
+
+.formalization-check__left {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+.formalization-check__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 10px;
+
+  background: var(--warning-soft);
+  color: var(--text-warning);
+
+  font-weight: var(--font-weight-bold);
+}
+
+.formalization-check.is-complete
+.formalization-check__icon {
+  background: var(--success-soft);
+  color: var(--text-success);
+}
+
+.formalization-check__title {
+  font-size: 0.76rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.formalization-check__meta {
+  margin-top: 3px;
+
+  color: var(--text-muted);
+
+  font-size: 0.66rem;
+}
+
+/* =========================================
+   CONTRACT
+========================================= */
+
+.contract-preview {
+  position: relative;
+
+  margin-top: 20px;
+  padding: 22px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-color-soft);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(108, 77, 255, 0.04),
+      rgba(255, 255, 255, 0.98)
+    );
+}
+
+.contract-preview__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 18px;
+}
+
+.contract-preview__number {
+  color: var(--text-muted);
+
+  font-size: 0.68rem;
+}
+
+.contract-preview__title {
+  margin-top: 5px;
+
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.contract-preview__data {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.contract-preview__item {
+  padding: 14px;
+
+  border-radius: 14px;
+
+  background: var(--color-white);
+
+  border: 1px solid var(--border-color-soft);
+}
+
+.contract-preview__label {
+  color: var(--text-muted);
+
+  font-size: 0.64rem;
+}
+
+.contract-preview__value {
+  margin-top: 5px;
+
+  font-size: 0.76rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.formalization-actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.formalization-feedback {
+  display: none;
+
+  margin-top: 16px;
+  padding: 14px;
+
+  border-radius: 14px;
+
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.formalization-feedback.is-visible {
+  display: block;
+}
+
+.formalization-feedback--success {
+  border: 1px solid rgba(73, 209, 109, 0.18);
+
+  background: var(--success-soft);
+  color: var(--text-success);
+}
+
+.formalization-feedback--error {
+  border: 1px solid rgba(239, 90, 90, 0.18);
+
+  background: var(--danger-soft);
+  color: var(--text-danger);
+}
+
+/* =========================================
+   DISBURSEMENT
+========================================= */
+
+.disbursement-card {
+  margin-top: 22px;
+}
+
+.disbursement-summary {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 18px;
+}
+
+.disbursement-summary__item {
+  padding: 15px;
+
+  border: 1px solid var(--border-color-soft);
+  border-radius: 15px;
+
+  background: var(--bg-main);
+}
+
+.disbursement-summary__label {
+  color: var(--text-secondary);
+
+  font-size: 0.68rem;
+}
+
+.disbursement-summary__value {
+  margin-top: 6px;
+
+  font-size: 0.82rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* =========================================
+   RESULT
+========================================= */
+
+.formalization-result {
+  display: none;
+
+  padding: 34px 24px;
+
+  border: 1px solid rgba(73, 209, 109, 0.2);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(126, 242, 154, 0.17),
+      transparent 26%
+    ),
+    var(--color-white);
+
+  text-align: center;
+}
+
+.formalization-result.is-visible {
+  display: block;
+
+  animation: fadeUp 0.4s ease both;
+}
+
+.formalization-result__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 18px;
+
+  border-radius: 50%;
+
+  background: var(--color-secondary);
+  color: var(--color-black);
+
+  font-size: 1.6rem;
+  font-weight: var(--font-weight-extrabold);
+
+  box-shadow: var(--shadow-success);
+}
+
+.formalization-result__title {
+  font-size: 1.35rem;
+  font-weight: var(--font-weight-extrabold);
+}
+
+.formalization-result__description {
+  max-width: 600px;
+
+  margin: 8px auto 0;
+
+  color: var(--text-secondary);
+
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   HISTORY
+========================================= */
+
+.formalization-history {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.formalization-history__item {
+  padding: 13px;
+
+  border-radius: 14px;
+
+  background: var(--bg-main);
+
+  border: 1px solid var(--border-color-soft);
+}
+
+.formalization-history__title {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.formalization-history__meta {
+  margin-top: 4px;
+
+  color: var(--text-muted);
+
+  font-size: 0.65rem;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .formalization-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .formalization-summary,
+  .formalization-process {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .formalization-hero {
+    align-items: flex-start;
+    flex-direction: column;
+
+    padding: 22px;
+  }
+
+  .formalization-hero__side {
+    align-items: flex-start;
+  }
+
+  .formalization-summary,
+  .formalization-process,
+  .contract-preview__data,
+  .disbursement-summary {
+    grid-template-columns: 1fr;
+  }
+}

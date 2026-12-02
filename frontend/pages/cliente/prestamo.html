@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Préstamo | SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/cliente/inicio.css">
+  <link rel="stylesheet" href="../../css/cliente/prestamo.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Portal financiero
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Principal
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./inicio.html" class="sidebar__item">
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Inicio</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./productos.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">◫</span>
+            <span class="sidebar__text">Mis productos</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./transferencias.html" class="sidebar__item">
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Transferencias</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./solicitudes.html" class="sidebar__item">
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Gestión
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./documentos.html" class="sidebar__item">
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Documentos</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./notificaciones.html" class="sidebar__item">
+            <span class="sidebar__icon">◌</span>
+            <span class="sidebar__text">Notificaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./perfil.html" class="sidebar__item">
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Perfil</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          ML
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Miguel Lopez
+          </p>
+
+          <p class="sidebar__profile-role">
+            Cliente
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <button class="navbar__action" type="button">
+          ♢
+        </button>
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            ML
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Miguel Lopez
+            </span>
+
+            <span class="navbar__user-role">
+              Cliente
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div
+        id="loanContent"
+        class="loan-page"
+      >
+
+        <a
+          href="./productos.html"
+          class="btn btn-light"
+          style="align-self: flex-start;"
+        >
+          ← Volver a productos
+        </a>
+
+        <section class="loan-hero fade-up">
+
+          <div>
+
+            <span class="loan-hero__eyebrow">
+              Crédito activo
+            </span>
+
+            <h1
+              id="loanTitle"
+              class="loan-hero__title"
+            >
+              Préstamo personal
+            </h1>
+
+            <p
+              id="loanBalance"
+              class="loan-hero__balance"
+            >
+              $0
+            </p>
+
+            <p class="loan-hero__label">
+              Saldo pendiente
+            </p>
+
+          </div>
+
+          <div class="loan-hero__action">
+
+            <span
+              class="badge badge-success"
+              style="align-self: flex-start;"
+            >
+              AL DÍA
+            </span>
+
+            <button
+              id="payLoanButton"
+              class="btn btn-secondary"
+              type="button"
+            >
+              Pagar próxima cuota
+            </button>
+
+          </div>
+
+        </section>
+
+        <section class="loan-summary">
+
+          <article class="loan-summary__item">
+
+            <p class="loan-summary__label">
+              Monto original
+            </p>
+
+            <p
+              id="loanOriginalAmount"
+              class="loan-summary__value"
+            >
+              $0
+            </p>
+
+          </article>
+
+          <article class="loan-summary__item">
+
+            <p class="loan-summary__label">
+              Tasa
+            </p>
+
+            <p
+              id="loanRate"
+              class="loan-summary__value"
+            >
+              0%
+            </p>
+
+          </article>
+
+          <article class="loan-summary__item">
+
+            <p class="loan-summary__label">
+              Plazo
+            </p>
+
+            <p
+              id="loanTerm"
+              class="loan-summary__value"
+            >
+              0 meses
+            </p>
+
+          </article>
+
+          <article class="loan-summary__item">
+
+            <p class="loan-summary__label">
+              Cuotas restantes
+            </p>
+
+            <p
+              id="loanRemaining"
+              class="loan-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+        </section>
+
+        <section class="loan-next-payment">
+
+          <div>
+
+            <span class="badge badge-success">
+              Próxima obligación
+            </span>
+
+            <p
+              id="loanNextAmount"
+              class="loan-next-payment__value"
+            >
+              $0
+            </p>
+
+            <p
+              id="loanNextDate"
+              class="text-secondary"
+              style="margin-top: 5px;"
+            ></p>
+
+          </div>
+
+          <div style="min-width: 260px;">
+
+            <p
+              id="loanProgressText"
+              class="text-secondary text-sm"
+            >
+              0% amortizado
+            </p>
+
+            <div class="loan-progress">
+
+              <div class="loan-progress__track">
+
+                <div
+                  id="loanProgressBar"
+                  class="loan-progress__bar"
+                ></div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <section>
+
+          <div class="loan-tabs">
+
+            <button
+              class="loan-tab is-active"
+              type="button"
+              data-loan-tab="cuotas"
+            >
+              Próximas cuotas
+            </button>
+
+            <button
+              class="loan-tab"
+              type="button"
+              data-loan-tab="pagos"
+            >
+              Pagos realizados
+            </button>
+
+            <button
+              class="loan-tab"
+              type="button"
+              data-loan-tab="documentos"
+            >
+              Documentos
+            </button>
+
+          </div>
+
+        </section>
+
+        <section
+          class="loan-panel is-active"
+          data-loan-panel="cuotas"
+        >
+
+          <article class="card">
+
+            <div class="section-header">
+
+              <div>
+
+                <h2 class="section-title">
+                  Plan de pagos
+                </h2>
+
+                <p class="section-description">
+                  Próximas cuotas programadas.
+                </p>
+
+              </div>
+
+            </div>
+
+            <div class="loan-table-wrapper">
+
+              <table class="loan-table">
+
+                <thead>
+
+                  <tr>
+                    <th>Cuota</th>
+                    <th>Fecha</th>
+                    <th>Capital</th>
+                    <th>Interés</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                  </tr>
+
+                </thead>
+
+                <tbody id="loanInstallmentsBody"></tbody>
+
+              </table>
+
+            </div>
+
+          </article>
+
+        </section>
+
+        <section
+          class="loan-panel"
+          data-loan-panel="pagos"
+        >
+
+          <article class="card">
+
+            <div class="section-header">
+
+              <div>
+
+                <h2 class="section-title">
+                  Historial de pagos
+                </h2>
+
+                <p class="section-description">
+                  Pagos aplicados al crédito.
+                </p>
+
+              </div>
+
+            </div>
+
+            <div class="loan-table-wrapper">
+
+              <table class="loan-table">
+
+                <thead>
+
+                  <tr>
+                    <th>Referencia</th>
+                    <th>Fecha</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                  </tr>
+
+                </thead>
+
+                <tbody id="loanPaymentsBody"></tbody>
+
+              </table>
+
+            </div>
+
+          </article>
+
+        </section>
+
+        <section
+          class="loan-panel"
+          data-loan-panel="documentos"
+        >
+
+          <article class="card">
+
+            <div class="section-header">
+
+              <div>
+
+                <h2 class="section-title">
+                  Documentos del crédito
+                </h2>
+
+                <p class="section-description">
+                  Información contractual asociada.
+                </p>
+
+              </div>
+
+            </div>
+
+            <div class="request-documents">
+
+              <div class="request-document">
+
+                <span class="request-document__name">
+                  Contrato de crédito
+                </span>
+
+                <span class="request-document__status">
+                  Disponible
+                </span>
+
+              </div>
+
+              <div class="request-document">
+
+                <span class="request-document__name">
+                  Plan de pagos
+                </span>
+
+                <span class="request-document__status">
+                  Disponible
+                </span>
+
+              </div>
+
+              <div class="request-document">
+
+                <span class="request-document__name">
+                  Comprobante de desembolso
+                </span>
+
+                <span class="request-document__status">
+                  Disponible
+                </span>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/cliente/clientes-demo.js"></script>
+  <script src="../../js/cliente/prestamo.js"></script>
+
+</body>
+</html>

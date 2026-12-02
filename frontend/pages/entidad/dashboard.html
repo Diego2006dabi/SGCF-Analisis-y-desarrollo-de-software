@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Dashboard entidad financiera SGCF"
+  >
+
+  <title>Dashboard | Entidad SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/entidad/dashboard.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Entidad financiera
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Operación
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./dashboard.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">◈</span>
+
+            <span class="sidebar__text">
+              Dashboard
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./clientes.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◎</span>
+
+            <span class="sidebar__text">
+              Clientes
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./solicitudes.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◉</span>
+
+            <span class="sidebar__text">
+              Solicitudes
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./evaluacion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◇</span>
+
+            <span class="sidebar__text">
+              Evaluación
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./decisiones.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">✓</span>
+
+            <span class="sidebar__text">
+              Decisiones
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./formalizacion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">□</span>
+
+            <span class="sidebar__text">
+              Formalización
+            </span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Seguimiento
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./operaciones.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">⇄</span>
+
+            <span class="sidebar__text">
+              Operaciones
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./cartera.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">$</span>
+
+            <span class="sidebar__text">
+              Cartera
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./seguridad.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">!</span>
+
+            <span class="sidebar__text">
+              Seguridad
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./auditoria.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">≡</span>
+
+            <span class="sidebar__text">
+              Auditoría
+            </span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Administración
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./usuarios.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">+</span>
+
+            <span class="sidebar__text">
+              Usuarios
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./configuracion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">⚙</span>
+
+            <span class="sidebar__text">
+              Configuración
+            </span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          AA
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Alejandro Acosta
+          </p>
+
+          <p
+            id="sidebarUserRole"
+            class="sidebar__profile-role"
+          >
+            Administrador
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+        <div class="navbar__search">
+
+          <span class="navbar__search-icon">
+            ⌕
+          </span>
+
+          <input
+            type="search"
+            placeholder="Buscar cliente, solicitud, operación..."
+          >
+
+        </div>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <button
+          class="navbar__action"
+          type="button"
+          aria-label="Alertas"
+        >
+          !
+
+          <span
+            class="navbar__notification-dot"
+          ></span>
+        </button>
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            AA
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Alejandro Acosta
+            </span>
+
+            <span
+              id="navbarUserRole"
+              class="navbar__user-role"
+            >
+              Administrador
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div class="entity-dashboard">
+
+        <section class="entity-hero fade-up">
+
+          <div class="entity-hero__content">
+
+            <span class="entity-hero__eyebrow">
+              Centro operativo SGCF
+            </span>
+
+            <h1 class="entity-hero__title">
+              Hola,
+              <span id="entityWelcomeName">
+                Alejandro
+              </span>
+            </h1>
+
+            <p class="entity-hero__description">
+              Supervisa clientes, créditos,
+              operaciones, cartera y alertas desde
+              un único panel de control.
+            </p>
+
+          </div>
+
+        </section>
+
+        <section class="entity-kpis">
+
+          <article class="entity-kpi fade-up stagger-1">
+
+            <div class="entity-kpi__top">
+
+              <span class="entity-kpi__label">
+                Clientes activos
+              </span>
+
+              <span class="entity-kpi__icon">
+                ◎
+              </span>
+
+            </div>
+
+            <p
+              id="metricClients"
+              class="entity-kpi__value"
+            >
+              0
+            </p>
+
+            <p class="entity-kpi__meta">
+              Clientes con relación activa
+            </p>
+
+          </article>
+
+          <article
+            class="
+              entity-kpi
+              entity-kpi--green
+              fade-up
+              stagger-2
+            "
+          >
+
+            <div class="entity-kpi__top">
+
+              <span class="entity-kpi__label">
+                Solicitudes activas
+              </span>
+
+              <span class="entity-kpi__icon">
+                ◉
+              </span>
+
+            </div>
+
+            <p
+              id="metricRequests"
+              class="entity-kpi__value"
+            >
+              0
+            </p>
+
+            <p class="entity-kpi__meta">
+              En flujo de crédito
+            </p>
+
+          </article>
+
+          <article
+            class="
+              entity-kpi
+              entity-kpi--warning
+              fade-up
+              stagger-3
+            "
+          >
+
+            <div class="entity-kpi__top">
+
+              <span class="entity-kpi__label">
+                Saldo de cartera
+              </span>
+
+              <span class="entity-kpi__icon">
+                $
+              </span>
+
+            </div>
+
+            <p
+              id="metricPortfolio"
+              class="entity-kpi__value"
+            >
+              $0
+            </p>
+
+            <p
+              id="metricOverdue"
+              class="entity-kpi__meta"
+            >
+              Vencida: $0
+            </p>
+
+          </article>
+
+          <article
+            class="
+              entity-kpi
+              entity-kpi--danger
+              fade-up
+              stagger-4
+            "
+          >
+
+            <div class="entity-kpi__top">
+
+              <span class="entity-kpi__label">
+                Alertas pendientes
+              </span>
+
+              <span class="entity-kpi__icon">
+                !
+              </span>
+
+            </div>
+
+            <p
+              id="metricAlerts"
+              class="entity-kpi__value"
+            >
+              0
+            </p>
+
+            <p
+              id="metricOperations"
+              class="entity-kpi__meta"
+            >
+              0 operaciones hoy
+            </p>
+
+          </article>
+
+        </section>
+
+        <section class="entity-dashboard-grid">
+
+          <article class="entity-panel">
+
+            <div class="entity-panel__header">
+
+              <div>
+
+                <h2 class="entity-panel__title">
+                  Solicitudes en proceso
+                </h2>
+
+                <p class="entity-panel__description">
+                  Solicitudes que requieren seguimiento.
+                </p>
+
+              </div>
+
+              <button
+                id="viewClientsButton"
+                class="btn btn-light"
+                type="button"
+              >
+                Ver clientes
+              </button>
+
+            </div>
+
+            <div class="entity-table-wrapper">
+
+              <table class="entity-table">
+
+                <thead>
+
+                  <tr>
+                    <th>Solicitud</th>
+                    <th>Cliente</th>
+                    <th>Producto</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                    <th>Responsable</th>
+                    <th></th>
+                  </tr>
+
+                </thead>
+
+                <tbody
+                  id="requestsTableBody"
+                ></tbody>
+
+              </table>
+
+            </div>
+
+          </article>
+
+          <article class="entity-panel">
+
+            <div class="entity-panel__header">
+
+              <div>
+
+                <h2 class="entity-panel__title">
+                  Alertas
+                </h2>
+
+                <p class="entity-panel__description">
+                  Casos pendientes de revisión.
+                </p>
+
+              </div>
+
+              <button
+                id="viewAlertsButton"
+                class="btn btn-light"
+                type="button"
+              >
+                Ver todas
+              </button>
+
+            </div>
+
+            <div
+              id="entityAlerts"
+              class="entity-alerts"
+            ></div>
+
+          </article>
+
+        </section>
+
+        <section class="entity-dashboard-grid">
+
+          <article class="entity-panel">
+
+            <div class="entity-panel__header">
+
+              <div>
+
+                <h2 class="entity-panel__title">
+                  Operaciones recientes
+                </h2>
+
+                <p class="entity-panel__description">
+                  Últimas operaciones registradas.
+                </p>
+
+              </div>
+
+              <a
+                href="./operaciones.html"
+                class="btn btn-light"
+              >
+                Ver operaciones
+              </a>
+
+            </div>
+
+            <div
+              id="entityOperations"
+              class="entity-operation-list"
+            ></div>
+
+          </article>
+
+          <article class="entity-panel">
+
+            <div class="entity-panel__header">
+
+              <div>
+
+                <h2 class="entity-panel__title">
+                  Accesos rápidos
+                </h2>
+
+                <p class="entity-panel__description">
+                  Funciones frecuentes.
+                </p>
+
+              </div>
+
+            </div>
+
+            <div
+              class="flex flex-column gap-3"
+            >
+
+              <a
+                href="./clientes.html"
+                class="btn btn-light"
+              >
+                ◎ Buscar cliente
+              </a>
+
+              <a
+                href="./solicitudes.html"
+                class="btn btn-light"
+              >
+                ◉ Gestionar solicitudes
+              </a>
+
+              <a
+                href="./cartera.html"
+                class="btn btn-light"
+              >
+                $ Revisar cartera
+              </a>
+
+              <a
+                href="./seguridad.html"
+                class="btn btn-primary"
+              >
+                ! Revisar alertas
+              </a>
+
+            </div>
+
+          </article>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/entidad/entidad-demo.js"></script>
+  <script src="../../js/entidad/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Gestión de cartera SGCF"
+  >
+
+  <title>Cartera | Entidad SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/entidad/cartera.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <div
+    id="portfolioDetailOverlay"
+    class="portfolio-detail-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Entidad financiera
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Operación
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./dashboard.html" class="sidebar__item">
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./clientes.html" class="sidebar__item">
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Clientes</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./solicitudes.html" class="sidebar__item">
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./evaluacion.html" class="sidebar__item">
+            <span class="sidebar__icon">◇</span>
+            <span class="sidebar__text">Evaluación</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./decisiones.html" class="sidebar__item">
+            <span class="sidebar__icon">✓</span>
+            <span class="sidebar__text">Decisiones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./formalizacion.html" class="sidebar__item">
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Formalización</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Seguimiento
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./operaciones.html" class="sidebar__item">
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Operaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./cartera.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">$</span>
+            <span class="sidebar__text">Cartera</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./seguridad.html" class="sidebar__item">
+            <span class="sidebar__icon">!</span>
+            <span class="sidebar__text">Seguridad</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./auditoria.html" class="sidebar__item">
+            <span class="sidebar__icon">≡</span>
+            <span class="sidebar__text">Auditoría</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Administración
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./usuarios.html" class="sidebar__item">
+            <span class="sidebar__icon">+</span>
+            <span class="sidebar__text">Usuarios</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./configuracion.html" class="sidebar__item">
+            <span class="sidebar__icon">⚙</span>
+            <span class="sidebar__text">Configuración</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          AA
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Alejandro Acosta
+          </p>
+
+          <p
+            id="sidebarUserRole"
+            class="sidebar__profile-role"
+          >
+            Administrador
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            AA
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Alejandro Acosta
+            </span>
+
+            <span
+              id="navbarUserRole"
+              class="navbar__user-role"
+            >
+              Administrador
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div class="portfolio-page">
+
+        <section class="portfolio-hero fade-up">
+
+          <span class="badge badge-primary">
+            Seguimiento crediticio
+          </span>
+
+          <h1 class="portfolio-hero__title">
+            Cartera
+          </h1>
+
+          <p class="portfolio-hero__description">
+            Supervisa créditos activos, saldos,
+            próximas cuotas, pagos y niveles de mora.
+          </p>
+
+        </section>
+
+        <section class="portfolio-summary">
+
+          <article class="portfolio-summary__item">
+
+            <p class="portfolio-summary__label">
+              Créditos activos
+            </p>
+
+            <p
+              id="portfolioCredits"
+              class="portfolio-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+          <article class="portfolio-summary__item">
+
+            <p class="portfolio-summary__label">
+              Saldo de cartera
+            </p>
+
+            <p
+              id="portfolioBalance"
+              class="portfolio-summary__value"
+            >
+              $0
+            </p>
+
+          </article>
+
+          <article class="portfolio-summary__item">
+
+            <p class="portfolio-summary__label">
+              Saldo vencido
+            </p>
+
+            <p
+              id="portfolioOverdueBalance"
+              class="portfolio-summary__value"
+            >
+              $0
+            </p>
+
+            <p
+              id="portfolioOverdueCount"
+              class="portfolio-summary__meta"
+            >
+              0 créditos con mora
+            </p>
+
+          </article>
+
+          <article class="portfolio-summary__item">
+
+            <p class="portfolio-summary__label">
+              Créditos al día
+            </p>
+
+            <p
+              id="portfolioHealthy"
+              class="portfolio-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+        </section>
+
+        <section class="portfolio-tools">
+
+          <div class="portfolio-search">
+
+            <span class="portfolio-search__icon">
+              ⌕
+            </span>
+
+            <input
+              id="portfolioSearchInput"
+              type="search"
+              placeholder="Buscar crédito o cliente..."
+            >
+
+          </div>
+
+          <div class="portfolio-filters">
+
+            <button
+              class="portfolio-filter is-active"
+              type="button"
+              data-portfolio-filter="todos"
+            >
+              Todos
+            </button>
+
+            <button
+              class="portfolio-filter"
+              type="button"
+              data-portfolio-filter="al-dia"
+            >
+              Al día
+            </button>
+
+            <button
+              class="portfolio-filter"
+              type="button"
+              data-portfolio-filter="vencidos"
+            >
+              Vencidos
+            </button>
+
+            <button
+              class="portfolio-filter"
+              type="button"
+              data-portfolio-filter="con-mora"
+            >
+              Con mora
+            </button>
+
+          </div>
+
+        </section>
+
+        <p
+          id="portfolioResultCount"
+          class="text-sm text-secondary"
+        >
+          0 créditos
+        </p>
+
+        <section
+          class="card portfolio-table-card"
+        >
+
+          <div class="portfolio-table-wrapper">
+
+            <table class="portfolio-table">
+
+              <thead>
+
+                <tr>
+                  <th>Crédito</th>
+                  <th>Cliente</th>
+                  <th>Producto</th>
+                  <th>Saldo</th>
+                  <th>Cuota</th>
+                  <th>Próximo vencimiento</th>
+                  <th>Mora</th>
+                  <th>Estado</th>
+                  <th></th>
+                </tr>
+
+              </thead>
+
+              <tbody
+                id="portfolioTableBody"
+              ></tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <aside
+    id="portfolioDetail"
+    class="portfolio-detail"
+  >
+
+    <div class="portfolio-detail__header">
+
+      <div>
+
+        <p
+          id="portfolioDetailId"
+          class="portfolio-detail__id"
+        >
+          CRE-000
+        </p>
+
+        <h2
+          id="portfolioDetailTitle"
+          class="portfolio-detail__title"
+        >
+          Crédito
+        </h2>
+
+        <p
+          id="portfolioDetailClient"
+          class="text-secondary text-sm"
+          style="margin-top: 5px;"
+        ></p>
+
+      </div>
+
+      <button
+        id="closePortfolioDetail"
+        class="portfolio-detail__close"
+        type="button"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <p
+      id="portfolioDetailBalance"
+      class="portfolio-detail__balance"
+    >
+      $0
+    </p>
+
+    <p class="portfolio-detail__label">
+      Saldo pendiente
+    </p>
+
+    <div style="margin-top: 10px;">
+
+      <span
+        id="portfolioDetailStatus"
+        class="badge badge-info"
+      >
+        -
+      </span>
+
+    </div>
+
+    <div
+      id="portfolioDetailData"
+      class="portfolio-detail__grid"
+    ></div>
+
+    <div
+      id="portfolioDelinquency"
+      class="portfolio-delinquency"
+    ></div>
+
+    <div class="portfolio-tabs">
+
+      <button
+        class="portfolio-tab is-active"
+        type="button"
+        data-portfolio-tab="cuotas"
+      >
+        Cuotas
+      </button>
+
+      <button
+        class="portfolio-tab"
+        type="button"
+        data-portfolio-tab="pagos"
+      >
+        Pagos
+      </button>
+
+    </div>
+
+    <section
+      class="portfolio-panel is-active"
+      data-portfolio-panel="cuotas"
+    >
+
+      <div
+        id="portfolioInstallments"
+        class="portfolio-list"
+      ></div>
+
+    </section>
+
+    <section
+      class="portfolio-panel"
+      data-portfolio-panel="pagos"
+    >
+
+      <div
+        id="portfolioPayments"
+        class="portfolio-list"
+      ></div>
+
+    </section>
+
+    <div
+      class="flex flex-column gap-3"
+      style="margin-top: 24px;"
+    >
+
+      <button
+        id="portfolioClientButton"
+        class="btn btn-light"
+        type="button"
+      >
+        Ver Perfil 360°
+      </button>
+
+    </div>
+
+  </aside>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/entidad/entidad-demo.js"></script>
+  <script src="../../js/entidad/cartera-demo.js"></script>
+  <script src="../../js/entidad/cartera.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Seguridad | Entidad SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/entidad/seguridad.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Entidad financiera
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Operación
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./dashboard.html" class="sidebar__item">
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./clientes.html" class="sidebar__item">
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Clientes</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./solicitudes.html" class="sidebar__item">
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./evaluacion.html" class="sidebar__item">
+            <span class="sidebar__icon">◇</span>
+            <span class="sidebar__text">Evaluación</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./decisiones.html" class="sidebar__item">
+            <span class="sidebar__icon">✓</span>
+            <span class="sidebar__text">Decisiones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./formalizacion.html" class="sidebar__item">
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Formalización</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Seguimiento
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./operaciones.html" class="sidebar__item">
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Operaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./cartera.html" class="sidebar__item">
+            <span class="sidebar__icon">$</span>
+            <span class="sidebar__text">Cartera</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./seguridad.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">!</span>
+            <span class="sidebar__text">Seguridad</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./auditoria.html" class="sidebar__item">
+            <span class="sidebar__icon">≡</span>
+            <span class="sidebar__text">Auditoría</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Administración
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./usuarios.html" class="sidebar__item">
+            <span class="sidebar__icon">+</span>
+            <span class="sidebar__text">Usuarios</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./configuracion.html" class="sidebar__item">
+            <span class="sidebar__icon">⚙</span>
+            <span class="sidebar__text">Configuración</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          AA
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Alejandro Acosta
+          </p>
+
+          <p
+            id="sidebarUserRole"
+            class="sidebar__profile-role"
+          >
+            Administrador
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            AA
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Alejandro Acosta
+            </span>
+
+            <span
+              id="navbarUserRole"
+              class="navbar__user-role"
+            >
+              Administrador
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div class="security-page">
+
+        <section class="security-hero fade-up">
+
+          <span class="security-hero__eyebrow">
+            Monitoreo interno
+          </span>
+
+          <h1 class="security-hero__title">
+            Seguridad y Alertas
+          </h1>
+
+          <p class="security-hero__description">
+            Revisa eventos internos, operaciones
+            en validación y alertas que requieren
+            análisis por parte de la entidad.
+          </p>
+
+        </section>
+
+        <section class="security-summary">
+
+          <article class="security-summary__item">
+
+            <p class="security-summary__label">
+              Total alertas
+            </p>
+
+            <p
+              id="securityTotal"
+              class="security-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+          <article class="security-summary__item">
+
+            <p class="security-summary__label">
+              Severidad alta
+            </p>
+
+            <p
+              id="securityHigh"
+              class="security-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+          <article class="security-summary__item">
+
+            <p class="security-summary__label">
+              Pendientes
+            </p>
+
+            <p
+              id="securityPending"
+              class="security-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+          <article class="security-summary__item">
+
+            <p class="security-summary__label">
+              Resueltas
+            </p>
+
+            <p
+              id="securityResolved"
+              class="security-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+        </section>
+
+        <section class="security-tools">
+
+          <div class="security-search">
+
+            <span class="security-search__icon">
+              ⌕
+            </span>
+
+            <input
+              id="securitySearchInput"
+              type="search"
+              placeholder="Buscar alerta, cliente u operación..."
+            >
+
+          </div>
+
+          <div class="security-filters">
+
+            <button
+              class="security-filter is-active"
+              type="button"
+              data-security-filter="todas"
+            >
+              Todas
+            </button>
+
+            <button
+              class="security-filter"
+              type="button"
+              data-security-filter="alta"
+            >
+              Alta
+            </button>
+
+            <button
+              class="security-filter"
+              type="button"
+              data-security-filter="media"
+            >
+              Media
+            </button>
+
+            <button
+              class="security-filter"
+              type="button"
+              data-security-filter="baja"
+            >
+              Baja
+            </button>
+
+            <button
+              class="security-filter"
+              type="button"
+              data-security-filter="pendientes"
+            >
+              Pendientes
+            </button>
+
+            <button
+              class="security-filter"
+              type="button"
+              data-security-filter="resueltas"
+            >
+              Resueltas
+            </button>
+
+          </div>
+
+        </section>
+
+        <p
+          id="securityResultCount"
+          class="text-sm text-secondary"
+        >
+          0 alertas
+        </p>
+
+        <section
+          id="securityAlerts"
+          class="security-alerts"
+        ></section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/entidad/entidad-demo.js"></script>
+  <script src="../../js/entidad/seguridad-demo.js"></script>
+  <script src="../../js/entidad/seguridad.js"></script>
+
+</body>
+</html>

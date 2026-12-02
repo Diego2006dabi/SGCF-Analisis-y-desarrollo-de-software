@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Solicitudes | Entidad SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/entidad/solicitudes.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Entidad financiera
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Operación
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./dashboard.html" class="sidebar__item">
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./clientes.html" class="sidebar__item">
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Clientes</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./solicitudes.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./evaluacion.html" class="sidebar__item">
+            <span class="sidebar__icon">◇</span>
+            <span class="sidebar__text">Evaluación</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./decisiones.html" class="sidebar__item">
+            <span class="sidebar__icon">✓</span>
+            <span class="sidebar__text">Decisiones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./formalizacion.html" class="sidebar__item">
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Formalización</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Seguimiento
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./operaciones.html" class="sidebar__item">
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Operaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./cartera.html" class="sidebar__item">
+            <span class="sidebar__icon">$</span>
+            <span class="sidebar__text">Cartera</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./seguridad.html" class="sidebar__item">
+            <span class="sidebar__icon">!</span>
+            <span class="sidebar__text">Seguridad</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./auditoria.html" class="sidebar__item">
+            <span class="sidebar__icon">≡</span>
+            <span class="sidebar__text">Auditoría</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Administración
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./usuarios.html" class="sidebar__item">
+            <span class="sidebar__icon">+</span>
+            <span class="sidebar__text">Usuarios</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./configuracion.html" class="sidebar__item">
+            <span class="sidebar__icon">⚙</span>
+            <span class="sidebar__text">Configuración</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          AA
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Alejandro Acosta
+          </p>
+
+          <p
+            id="sidebarUserRole"
+            class="sidebar__profile-role"
+          >
+            Administrador
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            AA
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Alejandro Acosta
+            </span>
+
+            <span
+              id="navbarUserRole"
+              class="navbar__user-role"
+            >
+              Administrador
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div class="entity-requests-page">
+
+        <section class="entity-requests-hero fade-up">
+
+          <span class="badge badge-primary">
+            Flujo de crédito
+          </span>
+
+          <h1 class="entity-requests-hero__title">
+            Solicitudes
+          </h1>
+
+          <p class="entity-requests-hero__description">
+            Gestiona solicitudes de crédito,
+            responsables y etapas del proceso
+            desde una vista operativa.
+          </p>
+
+        </section>
+
+        <section class="entity-requests-summary">
+
+          <article class="entity-request-summary">
+
+            <p class="entity-request-summary__label">
+              Total activas
+            </p>
+
+            <p
+              id="requestsTotal"
+              class="entity-request-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+          <article class="entity-request-summary">
+
+            <p class="entity-request-summary__label">
+              En evaluación
+            </p>
+
+            <p
+              id="requestsEvaluation"
+              class="entity-request-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+          <article class="entity-request-summary">
+
+            <p class="entity-request-summary__label">
+              En decisión
+            </p>
+
+            <p
+              id="requestsDecision"
+              class="entity-request-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+          <article class="entity-request-summary">
+
+            <p class="entity-request-summary__label">
+              Formalización
+            </p>
+
+            <p
+              id="requestsFormalization"
+              class="entity-request-summary__value"
+            >
+              0
+            </p>
+
+          </article>
+
+        </section>
+
+        <section class="entity-requests-tools">
+
+          <div class="entity-requests-search">
+
+            <span class="entity-requests-search__icon">
+              ⌕
+            </span>
+
+            <input
+              id="entityRequestsSearchInput"
+              type="search"
+              placeholder="Buscar solicitud, cliente, producto..."
+            >
+
+          </div>
+
+          <div class="entity-requests-filters">
+
+            <button
+              class="entity-request-filter is-active"
+              type="button"
+              data-request-filter="todas"
+            >
+              Todas
+            </button>
+
+            <button
+              class="entity-request-filter"
+              type="button"
+              data-request-filter="documentacion"
+            >
+              Documentación
+            </button>
+
+            <button
+              class="entity-request-filter"
+              type="button"
+              data-request-filter="evaluacion"
+            >
+              Evaluación
+            </button>
+
+            <button
+              class="entity-request-filter"
+              type="button"
+              data-request-filter="decision"
+            >
+              Decisión
+            </button>
+
+            <button
+              class="entity-request-filter"
+              type="button"
+              data-request-filter="formalizacion"
+            >
+              Formalización
+            </button>
+
+          </div>
+
+        </section>
+
+        <p
+          id="entityRequestsResultCount"
+          class="text-sm text-secondary"
+        >
+          0 solicitudes
+        </p>
+
+        <section
+          class="card entity-requests-table-card"
+        >
+
+          <div class="entity-requests-table-wrapper">
+
+            <table class="entity-requests-table">
+
+              <thead>
+
+                <tr>
+                  <th>Solicitud</th>
+                  <th>Cliente</th>
+                  <th>Producto</th>
+                  <th>Monto</th>
+                  <th>Estado</th>
+                  <th>Responsable</th>
+                  <th>Fecha</th>
+                  <th></th>
+                </tr>
+
+              </thead>
+
+              <tbody
+                id="entityRequestsTableBody"
+              ></tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/entidad/entidad-demo.js"></script>
+  <script src="../../js/entidad/solicitudes.js"></script>
+
+</body>
+</html>

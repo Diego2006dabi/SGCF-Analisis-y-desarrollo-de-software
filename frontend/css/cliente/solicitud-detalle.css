@@ -1,0 +1,281 @@
+.request-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.request-detail-hero {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 30px;
+
+  border-radius: 26px;
+
+  background:
+    radial-gradient(
+      circle at 88% 10%,
+      rgba(126, 242, 154, 0.18),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #151720,
+      #241b47
+    );
+
+  color: var(--color-white);
+
+  box-shadow: var(--shadow-lg);
+}
+
+.request-detail-hero__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.request-detail-hero__id {
+  color: rgba(255, 255, 255, 0.48);
+
+  font-size: 0.72rem;
+}
+
+.request-detail-hero__title {
+  margin-top: 8px;
+
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+
+  letter-spacing: -0.05em;
+}
+
+.request-detail-hero__amount {
+  margin-top: 24px;
+
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: var(--font-weight-extrabold);
+
+  letter-spacing: -0.06em;
+}
+
+.request-detail-hero__status {
+  margin-top: 8px;
+
+  color: rgba(255, 255, 255, 0.58);
+
+  font-size: 0.8rem;
+}
+
+.request-detail-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.3fr)
+    minmax(300px, 0.7fr);
+
+  gap: 22px;
+}
+
+.timeline-card,
+.request-info-card {
+  padding: 26px;
+
+  border: 1px solid var(--border-color-soft);
+  border-radius: 22px;
+
+  background: var(--color-white);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 24px;
+}
+
+.timeline-item {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+
+  gap: 14px;
+
+  padding-bottom: 26px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  top: 42px;
+  left: 20px;
+
+  width: 2px;
+  height: calc(100% - 18px);
+
+  background: var(--border-color);
+}
+
+.timeline-item.is-complete:not(:last-child)::after {
+  background: var(--color-secondary-strong);
+}
+
+.timeline-item__dot {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: var(--bg-main);
+  color: var(--text-muted);
+
+  border: 2px solid var(--border-color);
+
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.timeline-item.is-complete
+.timeline-item__dot {
+  border-color: var(--color-secondary-strong);
+
+  background: var(--color-secondary);
+  color: var(--color-black);
+}
+
+.timeline-item.is-current
+.timeline-item__dot {
+  border-color: var(--color-primary);
+
+  background: var(--color-primary);
+  color: var(--color-white);
+
+  box-shadow:
+    0 0 0 7px rgba(108, 77, 255, 0.09);
+}
+
+.timeline-item__content {
+  padding-top: 4px;
+}
+
+.timeline-item__title {
+  font-size: 0.86rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.timeline-item__description {
+  margin-top: 5px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.request-info-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+
+  margin-top: 18px;
+}
+
+.request-info-row {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid var(--border-color-soft);
+}
+
+.request-info-row:last-child {
+  border-bottom: none;
+}
+
+.request-info-row__label {
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+}
+
+.request-info-row__value {
+  text-align: right;
+
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.request-documents {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.request-document {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  padding: 14px;
+
+  border: 1px solid var(--border-color-soft);
+  border-radius: 14px;
+
+  background: var(--bg-main);
+}
+
+.request-document__name {
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.request-document__status {
+  color: var(--text-success);
+
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 950px) {
+  .request-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .request-detail-hero {
+    padding: 22px;
+  }
+
+  .request-detail-hero__top {
+    flex-direction: column;
+  }
+}

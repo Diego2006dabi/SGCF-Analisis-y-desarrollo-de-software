@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Detalle de alerta | SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/entidad/seguridad.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Entidad financiera
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Seguimiento
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a href="./operaciones.html" class="sidebar__item">
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Operaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./cartera.html" class="sidebar__item">
+            <span class="sidebar__icon">$</span>
+            <span class="sidebar__text">Cartera</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./seguridad.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">!</span>
+            <span class="sidebar__text">Seguridad</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="./auditoria.html" class="sidebar__item">
+            <span class="sidebar__icon">≡</span>
+            <span class="sidebar__text">Auditoría</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          AA
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Alejandro Acosta
+          </p>
+
+          <p
+            id="sidebarUserRole"
+            class="sidebar__profile-role"
+          >
+            Administrador
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            AA
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Alejandro Acosta
+            </span>
+
+            <span
+              id="navbarUserRole"
+              class="navbar__user-role"
+            >
+              Administrador
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div
+        id="securityDetailContent"
+        class="security-detail-page"
+      >
+
+        <a
+          href="./seguridad.html"
+          class="btn btn-light"
+          style="align-self: flex-start;"
+        >
+          ← Volver a Seguridad
+        </a>
+
+        <section
+          class="security-detail-hero fade-up"
+        >
+
+          <div>
+
+            <span class="security-detail-hero__eyebrow">
+              Revisión interna
+            </span>
+
+            <p
+              id="securityDetailId"
+              class="security-detail-hero__id"
+            >
+              ALT-001
+            </p>
+
+            <h1
+              id="securityDetailTitle"
+              class="security-detail-hero__title"
+            >
+              Transferencia inusual
+            </h1>
+
+            <p
+              id="securityDetailClient"
+              class="security-detail-hero__client"
+            >
+              Juan Jose Rojas Prado
+            </p>
+
+            <p
+              id="securityDetailAmount"
+              class="security-detail-hero__amount"
+            >
+              $8.500.000
+            </p>
+
+          </div>
+
+          <div class="security-detail-hero__side">
+
+            <span
+              id="securityDetailSeverity"
+              class="badge badge-danger"
+            >
+              ALTA
+            </span>
+
+            <span
+              id="securityDetailStatus"
+              class="badge badge-warning"
+            >
+              PENDIENTE
+            </span>
+
+          </div>
+
+        </section>
+
+        <section class="security-detail-grid">
+
+          <div>
+
+            <article class="security-card">
+
+              <h2 class="section-title">
+                Señales detectadas
+              </h2>
+
+              <p class="section-description">
+                Elementos considerados para la revisión.
+              </p>
+
+              <div
+                id="securitySignals"
+                class="security-signals"
+              ></div>
+
+            </article>
+
+            <article
+              class="security-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Antecedentes
+              </h2>
+
+              <div
+                id="securityHistory"
+                class="security-history"
+              ></div>
+
+            </article>
+
+            <article
+              class="security-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Resolución
+              </h2>
+
+              <form
+                id="securityResolutionForm"
+                class="security-resolution-form"
+              >
+
+                <div class="security-resolution-options">
+
+                  <label
+                    class="
+                      security-resolution-option
+                      security-resolution-option--release
+                    "
+                  >
+
+                    <input
+                      type="radio"
+                      name="securityResolution"
+                      value="LIBERADA"
+                    >
+
+                    <div class="security-resolution-option__icon">
+                      ✓
+                    </div>
+
+                    <h3 class="security-resolution-option__title">
+                      Liberar operación
+                    </h3>
+
+                    <p class="security-resolution-option__description">
+                      La revisión no identifica
+                      impedimentos para completar
+                      la operación.
+                    </p>
+
+                  </label>
+
+                  <label
+                    class="
+                      security-resolution-option
+                      security-resolution-option--reject
+                    "
+                  >
+
+                    <input
+                      type="radio"
+                      name="securityResolution"
+                      value="RECHAZADA"
+                    >
+
+                    <div class="security-resolution-option__icon">
+                      ×
+                    </div>
+
+                    <h3 class="security-resolution-option__title">
+                      Rechazar operación
+                    </h3>
+
+                    <p class="security-resolution-option__description">
+                      La operación no continuará
+                      después de la revisión.
+                    </p>
+
+                  </label>
+
+                </div>
+
+                <div class="form-group">
+
+                  <label
+                    class="form-label"
+                    for="securityResolutionObservations"
+                  >
+                    Observaciones
+                  </label>
+
+                  <textarea
+                    id="securityResolutionObservations"
+                    class="form-control"
+                    rows="5"
+                    maxlength="1200"
+                    placeholder="Registra el resultado de la revisión..."
+                  ></textarea>
+
+                </div>
+
+                <div
+                  id="securityFeedback"
+                  class="security-feedback"
+                ></div>
+
+                <button
+                  class="btn btn-primary"
+                  type="submit"
+                >
+                  Registrar resolución
+                </button>
+
+              </form>
+
+            </article>
+
+            <section
+              id="securityResult"
+              class="security-result"
+              style="margin-top: 22px;"
+            ></section>
+
+          </div>
+
+          <div>
+
+            <article class="security-card">
+
+              <h2 class="section-title">
+                Información de la alerta
+              </h2>
+
+              <div
+                class="client-detail-list"
+                style="margin-top: 18px;"
+              >
+
+                <div class="client-detail-row">
+
+                  <span class="client-detail-row__label">
+                    Tipo
+                  </span>
+
+                  <strong
+                    id="securityAlertType"
+                    class="client-detail-row__value"
+                  ></strong>
+
+                </div>
+
+                <div class="client-detail-row">
+
+                  <span class="client-detail-row__label">
+                    Fecha
+                  </span>
+
+                  <strong
+                    id="securityAlertDate"
+                    class="client-detail-row__value"
+                  ></strong>
+
+                </div>
+
+                <div class="client-detail-row">
+
+                  <span class="client-detail-row__label">
+                    Responsable
+                  </span>
+
+                  <strong
+                    id="securityAlertResponsible"
+                    class="client-detail-row__value"
+                  ></strong>
+
+                </div>
+
+                <div class="client-detail-row">
+
+                  <span class="client-detail-row__label">
+                    Operación
+                  </span>
+
+                  <strong
+                    id="securityAlertOperation"
+                    class="client-detail-row__value"
+                  ></strong>
+
+                </div>
+
+              </div>
+
+              <p
+                id="securityAlertDescription"
+                class="text-secondary text-sm"
+                style="
+                  margin-top: 18px;
+                  line-height: 1.6;
+                "
+              ></p>
+
+            </article>
+
+            <article
+              class="security-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Accesos
+              </h2>
+
+              <div
+                class="flex flex-column gap-3"
+                style="margin-top: 18px;"
+              >
+
+                <button
+                  id="securityClientButton"
+                  class="btn btn-light"
+                  type="button"
+                >
+                  Ver Perfil 360°
+                </button>
+
+                <button
+                  id="securityOperationButton"
+                  class="btn btn-light"
+                  type="button"
+                >
+                  Ver Operaciones
+                </button>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/entidad/entidad-demo.js"></script>
+  <script src="../../js/entidad/operaciones-demo.js"></script>
+  <script src="../../js/entidad/seguridad-demo.js"></script>
+  <script src="../../js/entidad/alerta-detalle.js"></script>
+
+</body>
+</html>

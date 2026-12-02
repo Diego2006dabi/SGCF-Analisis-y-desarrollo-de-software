@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Evaluación de crédito SGCF"
+  >
+
+  <title>Evaluación | Entidad SGCF</title>
+
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/entidad/evaluacion.css">
+</head>
+
+<body>
+
+  <div
+    id="sidebarOverlay"
+    class="sidebar-overlay"
+  ></div>
+
+  <aside
+    id="sidebar"
+    class="sidebar"
+  >
+
+    <header class="sidebar__header">
+
+      <div class="sidebar__brand">
+
+        <div class="sidebar__logo">
+          SG
+        </div>
+
+        <div class="sidebar__brand-text">
+
+          <p class="sidebar__brand-title">
+            SGCF
+          </p>
+
+          <span class="sidebar__brand-subtitle">
+            Entidad financiera
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        id="sidebarToggle"
+        class="sidebar__toggle"
+        type="button"
+        aria-label="Contraer menú"
+      >
+        ‹
+      </button>
+
+    </header>
+
+    <nav class="sidebar__navigation">
+
+      <span class="sidebar__section-label">
+        Operación
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./dashboard.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◈</span>
+            <span class="sidebar__text">Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./clientes.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◎</span>
+            <span class="sidebar__text">Clientes</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./solicitudes.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">◉</span>
+            <span class="sidebar__text">Solicitudes</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./evaluacion.html"
+            class="sidebar__item is-active"
+          >
+            <span class="sidebar__icon">◇</span>
+            <span class="sidebar__text">Evaluación</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./decisiones.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">✓</span>
+            <span class="sidebar__text">Decisiones</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./formalizacion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">□</span>
+            <span class="sidebar__text">Formalización</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Seguimiento
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./operaciones.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">⇄</span>
+            <span class="sidebar__text">Operaciones</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./cartera.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">$</span>
+            <span class="sidebar__text">Cartera</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./seguridad.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">!</span>
+            <span class="sidebar__text">Seguridad</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./auditoria.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">≡</span>
+            <span class="sidebar__text">Auditoría</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <span class="sidebar__section-label">
+        Administración
+      </span>
+
+      <ul class="sidebar__menu">
+
+        <li>
+          <a
+            href="./usuarios.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">+</span>
+            <span class="sidebar__text">Usuarios</span>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./configuracion.html"
+            class="sidebar__item"
+          >
+            <span class="sidebar__icon">⚙</span>
+            <span class="sidebar__text">Configuración</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <footer class="sidebar__footer">
+
+      <div class="sidebar__profile">
+
+        <div
+          id="sidebarAvatar"
+          class="sidebar__profile-avatar"
+        >
+          AA
+        </div>
+
+        <div class="sidebar__profile-info">
+
+          <p
+            id="sidebarUserName"
+            class="sidebar__profile-name"
+          >
+            Alejandro Acosta
+          </p>
+
+          <p
+            id="sidebarUserRole"
+            class="sidebar__profile-role"
+          >
+            Administrador
+          </p>
+
+        </div>
+
+      </div>
+
+    </footer>
+
+  </aside>
+
+  <main class="app-main">
+
+    <header class="navbar">
+
+      <div class="navbar__left">
+
+        <button
+          id="mobileMenuButton"
+          class="navbar__mobile-button"
+          type="button"
+          aria-label="Abrir menú"
+        >
+          ☰
+        </button>
+
+      </div>
+
+      <div class="navbar__right">
+
+        <div class="navbar__user">
+
+          <div
+            id="navbarAvatar"
+            class="navbar__avatar"
+          >
+            AA
+          </div>
+
+          <div class="navbar__user-info">
+
+            <span
+              id="navbarUserName"
+              class="navbar__user-name"
+            >
+              Alejandro Acosta
+            </span>
+
+            <span
+              id="navbarUserRole"
+              class="navbar__user-role"
+            >
+              Administrador
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="app-content">
+
+      <div
+        id="evaluationContent"
+        class="evaluation-page"
+      >
+
+        <section class="evaluation-hero fade-up">
+
+          <div class="evaluation-hero__content">
+
+            <span class="evaluation-hero__eyebrow">
+              Evaluación de crédito
+            </span>
+
+            <p
+              id="evaluationRequestId"
+              style="
+                margin-top: 12px;
+                color:
+                  rgba(255,255,255,.45);
+                font-size: .7rem;
+              "
+            >
+              SOL-0001
+            </p>
+
+            <h1
+              id="evaluationTitle"
+              class="evaluation-hero__title"
+            >
+              Crédito personal
+            </h1>
+
+            <p
+              id="evaluationClient"
+              class="evaluation-hero__client"
+            >
+              Juliana Perez · CLI-002
+            </p>
+
+            <p
+              id="evaluationAmount"
+              class="evaluation-hero__amount"
+            >
+              $15.000.000
+            </p>
+
+          </div>
+
+          <div class="evaluation-hero__side">
+
+            <span
+              id="evaluationStatus"
+              class="badge badge-info"
+            >
+              EN_EVALUACION
+            </span>
+
+            <span
+              id="evaluationRisk"
+              class="badge badge-warning"
+            >
+              MEDIO
+            </span>
+
+          </div>
+
+        </section>
+
+        <section class="evaluation-score-grid">
+
+          <article class="evaluation-score-card">
+
+            <div
+              id="evaluationScoreRing"
+              class="evaluation-score-ring"
+            >
+
+              <span
+                id="evaluationScoreValue"
+                class="evaluation-score-ring__value"
+              >
+                0
+              </span>
+
+              <span
+                class="evaluation-score-ring__max"
+              >
+                /100
+              </span>
+
+            </div>
+
+            <h2 class="evaluation-score__title">
+              Resultado de evaluación
+            </h2>
+
+            <p
+              id="evaluationScoreResult"
+              class="evaluation-score__description"
+            >
+              Pendiente
+            </p>
+
+          </article>
+
+          <article class="evaluation-financial-card">
+
+            <div class="section-header">
+
+              <div>
+
+                <h2 class="section-title">
+                  Capacidad financiera
+                </h2>
+
+                <p class="section-description">
+                  Resumen de ingresos,
+                  obligaciones y capacidad de pago.
+                </p>
+
+              </div>
+
+            </div>
+
+            <div class="evaluation-financial-grid">
+
+              <article class="evaluation-financial-item">
+
+                <p class="evaluation-financial-item__label">
+                  Ingreso total
+                </p>
+
+                <p
+                  id="financialIncome"
+                  class="evaluation-financial-item__value"
+                >
+                  $0
+                </p>
+
+              </article>
+
+              <article class="evaluation-financial-item">
+
+                <p class="evaluation-financial-item__label">
+                  Gastos mensuales
+                </p>
+
+                <p
+                  id="financialExpenses"
+                  class="evaluation-financial-item__value"
+                >
+                  $0
+                </p>
+
+              </article>
+
+              <article class="evaluation-financial-item">
+
+                <p class="evaluation-financial-item__label">
+                  Obligaciones actuales
+                </p>
+
+                <p
+                  id="financialObligations"
+                  class="evaluation-financial-item__value"
+                >
+                  $0
+                </p>
+
+              </article>
+
+              <article class="evaluation-financial-item">
+
+                <p class="evaluation-financial-item__label">
+                  Cuota estimada
+                </p>
+
+                <p
+                  id="financialEstimatedPayment"
+                  class="evaluation-financial-item__value"
+                >
+                  $0
+                </p>
+
+              </article>
+
+              <article
+                class="
+                  evaluation-financial-item
+                  evaluation-financial-item--highlight
+                "
+              >
+
+                <p class="evaluation-financial-item__label">
+                  Capacidad de pago
+                </p>
+
+                <p
+                  id="financialCapacity"
+                  class="evaluation-financial-item__value"
+                >
+                  $0
+                </p>
+
+              </article>
+
+              <article
+                class="
+                  evaluation-financial-item
+                  evaluation-financial-item--highlight
+                "
+              >
+
+                <p class="evaluation-financial-item__label">
+                  Disponible posterior
+                </p>
+
+                <p
+                  id="financialAvailable"
+                  class="evaluation-financial-item__value"
+                >
+                  $0
+                </p>
+
+              </article>
+
+            </div>
+
+            <div class="evaluation-debt">
+
+              <div class="evaluation-debt__header">
+
+                <div>
+
+                  <p class="evaluation-debt__label">
+                    Endeudamiento
+                  </p>
+
+                  <p
+                    id="debtCurrent"
+                    class="text-secondary text-sm"
+                    style="margin-top: 3px;"
+                  >
+                    0% actual
+                  </p>
+
+                </div>
+
+                <strong
+                  id="debtProjected"
+                  class="evaluation-debt__value"
+                >
+                  0% proyectado
+                </strong>
+
+              </div>
+
+              <div class="evaluation-debt__track">
+
+                <div
+                  id="debtProjectedBar"
+                  class="evaluation-debt__bar"
+                ></div>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </section>
+
+        <section class="evaluation-main-grid">
+
+          <div>
+
+            <article class="evaluation-card">
+
+              <div class="section-header">
+
+                <div>
+
+                  <h2 class="section-title">
+                    Variables evaluadas
+                  </h2>
+
+                  <p class="section-description">
+                    Resultado técnico del análisis.
+                  </p>
+
+                </div>
+
+              </div>
+
+              <div
+                id="evaluationVariables"
+                class="evaluation-variables"
+              ></div>
+
+            </article>
+
+            <article
+              class="evaluation-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Recomendación del analista
+              </h2>
+
+              <p class="section-description">
+                Registra la recomendación previa
+                a la etapa de Decisión.
+              </p>
+
+              <form
+                id="evaluationForm"
+                class="evaluation-form"
+              >
+
+                <div class="form-group">
+
+                  <label
+                    class="form-label"
+                    for="evaluationRecommendation"
+                  >
+                    Recomendación
+                  </label>
+
+                  <select
+                    id="evaluationRecommendation"
+                    class="form-control"
+                  >
+
+                    <option value="">
+                      Selecciona una opción
+                    </option>
+
+                    <option value="RECOMENDAR_APROBACION">
+                      Recomendar aprobación
+                    </option>
+
+                    <option value="RECOMENDAR_CONDICIONADA">
+                      Recomendar aprobación condicionada
+                    </option>
+
+                    <option value="RECOMENDAR_RECHAZO">
+                      Recomendar rechazo
+                    </option>
+
+                  </select>
+
+                </div>
+
+                <div class="evaluation-form__grid">
+
+                  <div class="form-group">
+
+                    <label
+                      class="form-label"
+                      for="recommendedAmount"
+                    >
+                      Monto recomendado
+                    </label>
+
+                    <input
+                      id="recommendedAmount"
+                      class="form-control"
+                      type="number"
+                      min="0"
+                      step="100000"
+                    >
+
+                  </div>
+
+                  <div class="form-group">
+
+                    <label
+                      class="form-label"
+                      for="recommendedTerm"
+                    >
+                      Plazo recomendado
+                    </label>
+
+                    <select
+                      id="recommendedTerm"
+                      class="form-control"
+                    >
+
+                      <option value="">
+                        Selecciona
+                      </option>
+
+                      <option value="12">
+                        12 meses
+                      </option>
+
+                      <option value="18">
+                        18 meses
+                      </option>
+
+                      <option value="24">
+                        24 meses
+                      </option>
+
+                      <option value="36">
+                        36 meses
+                      </option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
+                <div class="form-group">
+
+                  <label
+                    class="form-label"
+                    for="evaluationObservations"
+                  >
+                    Observaciones
+                  </label>
+
+                  <textarea
+                    id="evaluationObservations"
+                    class="form-control"
+                    rows="5"
+                    maxlength="1000"
+                    placeholder="Registra las conclusiones del análisis..."
+                  ></textarea>
+
+                </div>
+
+                <div
+                  id="evaluationFeedback"
+                  class="evaluation-feedback"
+                ></div>
+
+                <div class="evaluation-actions">
+
+                  <button
+                    class="btn btn-primary"
+                    type="submit"
+                  >
+                    Guardar evaluación
+                  </button>
+
+                  <button
+                    id="goToDecisionButton"
+                    class="btn btn-secondary"
+                    type="button"
+                  >
+                    Continuar a Decisión
+                  </button>
+
+                </div>
+
+              </form>
+
+            </article>
+
+          </div>
+
+          <div>
+
+            <article class="evaluation-card">
+
+              <h2 class="section-title">
+                Expediente
+              </h2>
+
+              <p class="section-description">
+                Documentos considerados en el análisis.
+              </p>
+
+              <div
+                id="evaluationDocuments"
+                class="evaluation-documents"
+              ></div>
+
+            </article>
+
+            <article
+              class="evaluation-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Control de evaluación
+              </h2>
+
+              <div
+                class="client-detail-list"
+                style="margin-top: 18px;"
+              >
+
+                <div class="client-detail-row">
+
+                  <span class="client-detail-row__label">
+                    Analista
+                  </span>
+
+                  <strong
+                    id="evaluationAnalyst"
+                    class="client-detail-row__value"
+                  >
+                    -
+                  </strong>
+
+                </div>
+
+                <div class="client-detail-row">
+
+                  <span class="client-detail-row__label">
+                    Inicio
+                  </span>
+
+                  <strong
+                    id="evaluationStartDate"
+                    class="client-detail-row__value"
+                  >
+                    -
+                  </strong>
+
+                </div>
+
+                <div class="client-detail-row">
+
+                  <span class="client-detail-row__label">
+                    Actualización
+                  </span>
+
+                  <strong
+                    id="evaluationUpdateDate"
+                    class="client-detail-row__value"
+                  >
+                    -
+                  </strong>
+
+                </div>
+
+              </div>
+
+            </article>
+
+            <article
+              class="evaluation-card"
+              style="margin-top: 22px;"
+            >
+
+              <h2 class="section-title">
+                Navegación
+              </h2>
+
+              <div
+                class="flex flex-column gap-3"
+                style="margin-top: 18px;"
+              >
+
+                <button
+                  id="viewEvaluationClientButton"
+                  class="btn btn-light"
+                  type="button"
+                >
+                  Ver Perfil 360°
+                </button>
+
+                <button
+                  id="backToRequestButton"
+                  class="btn btn-light"
+                  type="button"
+                >
+                  Volver al detalle
+                </button>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../../js/components/sidebar.js"></script>
+  <script src="../../js/entidad/entidad-demo.js"></script>
+  <script src="../../js/entidad/evaluaciones-demo.js"></script>
+  <script src="../../js/entidad/evaluacion.js"></script>
+
+</body>
+</html>
