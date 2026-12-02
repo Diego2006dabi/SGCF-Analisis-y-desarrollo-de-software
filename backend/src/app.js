@@ -83,9 +83,34 @@ const authRoutes =
 const app =
   express();
 
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+   ========================================================= */
+
 app.disable(
   "x-powered-by"
 );
+
+/*
+  Render funciona detrás de un proxy HTTPS.
+
+  Esta configuración permite que Express reconozca
+  correctamente la conexión segura y pueda utilizar
+  cookies secure en producción.
+*/
+if (
+  process.env.NODE_ENV ===
+  "production"
+) {
+  app.set(
+    "trust proxy",
+    1
+  );
+}
+
+/* =========================================================
+   SEGURIDAD
+   ========================================================= */
 
 app.use(
   helmet({
@@ -101,6 +126,10 @@ app.use(
   })
 );
 
+/* =========================================================
+   BODY PARSERS
+   ========================================================= */
+
 app.use(
   express.json({
     limit: "2mb"
@@ -113,6 +142,10 @@ app.use(
     limit: "2mb"
   })
 );
+
+/* =========================================================
+   SESIONES
+   ========================================================= */
 
 app.use(
   session({
@@ -144,9 +177,17 @@ app.use(
   })
 );
 
+/* =========================================================
+   LOGS
+   ========================================================= */
+
 app.use(
   morgan("dev")
 );
+
+/* =========================================================
+   FRONTEND
+   ========================================================= */
 
 const frontendPath =
   path.resolve(
@@ -156,9 +197,18 @@ const frontendPath =
 
 app.use(
   "/frontend",
-  express.static(frontendPath)
+  express.static(
+    frontendPath
+  )
 );
 
+/*
+  Página principal del SGCF.
+
+  https://dominio.onrender.com
+      ↓
+  Login del SGCF
+*/
 app.get(
   "/",
   (req, res) => {
@@ -168,18 +218,30 @@ app.get(
   }
 );
 
+/* =========================================================
+   API BASE
+   ========================================================= */
+
 app.get(
   "/api",
   (req, res) => {
-    return res.status(200).json({
-      success: true,
-      application: "Sistema de Gestion de Creditos Financieros",
-      acronym: "SGCF",
-      apiVersion: "1.0.0",
-      message: "Backend SGCF disponible."
-    });
+    return res
+      .status(200)
+      .json({
+        success: true,
+        application:
+          "Sistema de Gestion de Creditos Financieros",
+        acronym: "SGCF",
+        apiVersion: "1.0.0",
+        message:
+          "Backend SGCF disponible."
+      });
   }
 );
+
+/* =========================================================
+   RUTAS API
+   ========================================================= */
 
 app.use(
   "/api/health",
@@ -251,6 +313,10 @@ app.use(
   auditoriaRoutes
 );
 
+/* =========================================================
+   404
+   ========================================================= */
+
 app.use(
   (req, res) => {
     return res
@@ -262,6 +328,10 @@ app.use(
       });
   }
 );
+
+/* =========================================================
+   MANEJO GLOBAL DE ERRORES
+   ========================================================= */
 
 app.use(
   (
