@@ -663,3 +663,35 @@ body.sidebar-collapsed .sidebar__profile {
     display: none;
   }
 }
+/* =========================================
+   ASISTENTE FLOTANTE SGCF
+========================================= */
+.sgcf-assistant { position: fixed; right: 24px; bottom: 24px; z-index: 1500; }
+.sgcf-assistant__button {
+  position: relative; width: 62px; height: 62px; border-radius: 50%; color: #fff;
+  background: linear-gradient(135deg, #5791ff 0%, #6c4dff 58%, #3827a8 100%);
+  box-shadow: 0 16px 38px rgba(79,53,213,.38); border: 3px solid rgba(255,255,255,.9);
+  display: grid; place-items: center; transition: transform .2s ease, box-shadow .2s ease;
+}
+.sgcf-assistant__button:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 20px 44px rgba(79,53,213,.48); }
+.sgcf-assistant__logo { font-weight: 900; font-size: .85rem; letter-spacing: .06em; }
+.sgcf-assistant__pulse { position:absolute; inset:-5px; border:2px solid rgba(108,77,255,.35); border-radius:50%; animation:sgcfPulse 2s infinite; }
+@keyframes sgcfPulse { 0%{transform:scale(.85);opacity:.8} 100%{transform:scale(1.35);opacity:0} }
+.sgcf-assistant__panel {
+  position:absolute; right:0; bottom:78px; width:min(360px, calc(100vw - 32px)); background:#fff;
+  border:1px solid var(--border-color); border-radius:22px; box-shadow:var(--shadow-xl);
+  overflow:hidden; opacity:0; transform:translateY(10px) scale(.98); pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.sgcf-assistant__panel.is-open { opacity:1; transform:none; pointer-events:auto; }
+.sgcf-assistant__header { padding:16px 18px; background:var(--gradient-dark); color:#fff; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.sgcf-assistant__header div { display:flex; flex-direction:column; gap:2px; }
+.sgcf-assistant__header span { color:rgba(255,255,255,.55); font-size:.72rem; }
+.sgcf-assistant__header button { color:#fff; font-size:1.4rem; width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,.08); }
+.sgcf-assistant__body { padding:18px; display:grid; gap:12px; }
+.sgcf-assistant__body p { color:var(--text-secondary); font-size:.86rem; line-height:1.55; }
+.sgcf-assistant__body label { font-weight:700; font-size:.82rem; }
+.sgcf-assistant__body textarea { width:100%; resize:vertical; min-height:96px; border:1px solid var(--border-color); border-radius:14px; padding:12px; font:inherit; outline:none; }
+.sgcf-assistant__body textarea:focus { border-color:var(--color-primary); box-shadow:0 0 0 3px rgba(108,77,255,.12); }
+.sgcf-assistant__status { min-height:18px; font-size:.76rem; color:var(--text-secondary); }
+@media (max-width: 640px) { .sgcf-assistant { right:16px; bottom:16px; } .sgcf-assistant__button { width:56px; height:56px; } }

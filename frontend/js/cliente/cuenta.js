@@ -1,557 +1,61 @@
 "use strict";
 
-const accountState = {
-  clienteActivo: "miguel",
-  tabActivo: "movimientos"
-};
-
-const accountCurrencyFormatter =
-  new Intl.NumberFormat(
-    "es-CO",
-    {
-      style: "currency",
-      currency: "COP",
-      maximumFractionDigits: 0
-    }
-  );
-
-function formatAccountCurrency(value) {
-  return accountCurrencyFormatter.format(value);
-}
-
-function loadAccountClient() {
-  const savedClient =
-    sessionStorage.getItem(
-      "sgcf-demo-client"
-    );
-
-  if (
-    savedClient
-    && SGCF_CLIENTES_DEMO[savedClient]
-  ) {
-    accountState.clienteActivo =
-      savedClient;
-  }
-}
-
-function getAccountClient() {
-  return SGCF_CLIENTES_DEMO[
-    accountState.clienteActivo
-  ];
-}
-
-function renderAccountIdentity(cliente) {
-  document.getElementById(
-    "navbarUserName"
-  ).textContent =
-    cliente.nombre;
-
-  document.getElementById(
-    "navbarAvatar"
-  ).textContent =
-    cliente.iniciales;
-
-  document.getElementById(
-    "sidebarUserName"
-  ).textContent =
-    cliente.nombre;
-
-  document.getElementById(
-    "sidebarAvatar"
-  ).textContent =
-    cliente.iniciales;
-}
-
-function renderNoAccount(cliente) {
-  const content =
-    document.getElementById(
-      "accountContent"
-    );
-
-  content.innerHTML = `
-    <section class="card account-empty fade-up">
-
-      <div class="account-empty__icon">
-        ◫
-      </div>
-
-      <h1>
-        Aún no tienes una cuenta activa
-      </h1>
-
-      <p>
-        ${cliente.primerNombre}, cuando tengas
-        una cuenta de ahorros disponible,
-        podrás consultar aquí tu saldo,
-        movimientos, bolsillos y operaciones.
-      </p>
-
-      <a
-        href="./solicitudes.html"
-        class="btn btn-primary"
-        style="margin-top: 24px;"
-      >
-        Ver solicitudes
-      </a>
-
-    </section>
-  `;
-}
-
-function renderAccountHero(cliente) {
-  const cuenta =
-    cliente.cuenta;
-
-  document.getElementById(
-    "accountNumber"
-  ).textContent =
-    `Cuenta •••• ${cuenta.numero}`;
-
-  document.getElementById(
-    "accountBalance"
-  ).textContent =
-    formatAccountCurrency(
-      cuenta.saldoDisponible
-    );
-
-  document.getElementById(
-    "accountStatus"
-  ).textContent =
-    cuenta.estado;
-}
-
-function renderAccountSummary(cliente) {
-  const cuenta =
-    cliente.cuenta;
-
-  const container =
-    document.getElementById(
-      "accountSummary"
-    );
-
-  container.innerHTML = `
-    <article class="account-summary__card">
-      <p class="account-summary__label">
-        Saldo total
-      </p>
-
-      <p class="account-summary__value">
-        ${formatAccountCurrency(
-          cuenta.saldoTotal
-        )}
-      </p>
-    </article>
-
-    <article class="account-summary__card">
-      <p class="account-summary__label">
-        Saldo en bolsillos
-      </p>
-
-      <p class="account-summary__value">
-        ${formatAccountCurrency(
-          cuenta.saldoBolsillos
-        )}
-      </p>
-    </article>
-
-    <article class="account-summary__card">
-      <p class="account-summary__label">
-        Bolsillos activos
-      </p>
-
-      <p class="account-summary__value">
-        ${cuenta.bolsillos.length}
-      </p>
-    </article>
-  `;
-}
-
-function renderAccountMovements(cliente) {
-  const container =
-    document.getElementById(
-      "accountMovements"
-    );
-
-  if (!cliente.movimientos.length) {
-    container.innerHTML = `
-      <div class="dashboard-empty">
-
-        <div
-          class="dashboard-empty__icon"
-        >
-          ◫
-        </div>
-
-        <h3>
-          Sin movimientos
-        </h3>
-
-        <p>
-          Tus operaciones aparecerán
-          aquí cuando empieces a usar
-          la cuenta.
-        </p>
-
-      </div>
-    `;
-
-    return;
-  }
-
-  container.innerHTML =
-    cliente.movimientos
-      .map(
-        (movimiento) => {
-          const isIncome =
-            movimiento.tipo
-            === "entrada";
-
-          const sign =
-            isIncome
-              ? "+"
-              : "-";
-
-          return `
-            <article
-              class="
-                account-movement
-                ${
-                  isIncome
-                    ? "account-movement--income"
-                    : ""
-                }
-              "
-            >
-
-              <div
-                class="account-movement__icon"
-              >
-                ${
-                  isIncome
-                    ? "↓"
-                    : "↑"
-                }
-              </div>
-
-              <div>
-
-                <h3
-                  class="account-movement__title"
-                >
-                  ${movimiento.descripcion}
-                </h3>
-
-                <p
-                  class="account-movement__meta"
-                >
-                  ${movimiento.fecha}
-                  ·
-                  ${movimiento.estado}
-                </p>
-
-              </div>
-
-              <div
-                class="
-                  account-movement__amount
-                  ${
-                    isIncome
-                      ? "account-movement__amount--income"
-                      : ""
-                  }
-                "
-              >
-                ${sign}${formatAccountCurrency(
-                  movimiento.monto
-                )}
-              </div>
-
-            </article>
-          `;
-        }
-      )
-      .join("");
-}
-
-function renderPockets(cliente) {
-  const container =
-    document.getElementById(
-      "pocketsGrid"
-    );
-
-  const bolsillos =
-    cliente.cuenta.bolsillos;
-
-  if (!bolsillos.length) {
-    container.innerHTML = `
-      <article
-        class="card product-empty"
-      >
-        <div class="product-empty__icon">
-          ◇
-        </div>
-
-        <h2>
-          Aún no tienes bolsillos
-        </h2>
-
-        <p>
-          Puedes crear bolsillos para separar
-          parte de tu saldo por objetivos.
-        </p>
-
-        <button
-          class="btn btn-secondary"
-          type="button"
-          style="margin-top: 20px;"
-        >
-          + Crear bolsillo
-        </button>
-      </article>
-    `;
-
-    return;
-  }
-
-  container.innerHTML =
-    bolsillos
-      .map(
-        (bolsillo, index) => {
-          const progreso =
-            bolsillo.meta > 0
-              ? Math.min(
-                  Math.round(
-                    (
-                      bolsillo.saldo
-                      / bolsillo.meta
-                    )
-                    * 100
-                  ),
-                  100
-                )
-              : 0;
-
-          return `
-            <article
-              class="
-                pocket-card
-                fade-up
-                stagger-${Math.min(
-                  index + 1,
-                  6
-                )}
-              "
-            >
-
-              <h3 class="pocket-card__name">
-                ${bolsillo.nombre}
-              </h3>
-
-              <p class="pocket-card__balance">
-                ${formatAccountCurrency(
-                  bolsillo.saldo
-                )}
-              </p>
-
-              <p class="pocket-card__meta">
-                Meta:
-                ${formatAccountCurrency(
-                  bolsillo.meta
-                )}
-              </p>
-
-              <div class="pocket-card__progress">
-
-                <div class="pocket-card__track">
-
-                  <div
-                    class="pocket-card__bar"
-                    style="
-                      width: ${progreso}%;
-                    "
-                  ></div>
-
-                </div>
-
-                <p
-                  class="pocket-card__meta"
-                  style="margin-top: 8px;"
-                >
-                  ${progreso}% alcanzado
-                </p>
-
-              </div>
-
-            </article>
-          `;
-        }
-      )
-      .join("");
-}
-
-function renderAccountDetails(cliente) {
-  const cuenta =
-    cliente.cuenta;
-
-  const container =
-    document.getElementById(
-      "accountDetails"
-    );
-
-  container.innerHTML = `
-    <article class="account-detail">
-      <p class="account-detail__label">
-        Tipo de producto
-      </p>
-
-      <p class="account-detail__value">
-        ${cuenta.tipo}
-      </p>
-    </article>
-
-    <article class="account-detail">
-      <p class="account-detail__label">
-        Número de cuenta
-      </p>
-
-      <p class="account-detail__value">
-        •••• ${cuenta.numero}
-      </p>
-    </article>
-
-    <article class="account-detail">
-      <p class="account-detail__label">
-        Estado
-      </p>
-
-      <p class="account-detail__value">
-        ${cuenta.estado}
-      </p>
-    </article>
-
-    <article class="account-detail">
-      <p class="account-detail__label">
-        Fecha de apertura
-      </p>
-
-      <p class="account-detail__value">
-        ${cuenta.fechaApertura}
-      </p>
-    </article>
-  `;
-}
+const accountMoney = new Intl.NumberFormat("es-CO", { style:"currency", currency:"COP", maximumFractionDigits:0 });
+const accountDate = (value) => value ? new Intl.DateTimeFormat("es-CO", { dateStyle:"medium" }).format(new Date(value)) : "—";
 
 function setupAccountTabs() {
-  const buttons =
-    document.querySelectorAll(
-      "[data-account-tab]"
-    );
-
-  const panels =
-    document.querySelectorAll(
-      "[data-account-panel]"
-    );
-
-  buttons.forEach(
-    (button) => {
-      button.addEventListener(
-        "click",
-        () => {
-          accountState.tabActivo =
-            button.dataset.accountTab;
-
-          buttons.forEach(
-            (item) =>
-              item.classList.remove(
-                "is-active"
-              )
-          );
-
-          panels.forEach(
-            (panel) =>
-              panel.classList.remove(
-                "is-active"
-              )
-          );
-
-          button.classList.add(
-            "is-active"
-          );
-
-          const panel =
-            document.querySelector(
-              `[data-account-panel="${accountState.tabActivo}"]`
-            );
-
-          if (panel) {
-            panel.classList.add(
-              "is-active"
-            );
-          }
-        }
-      );
-    }
-  );
+  document.querySelectorAll("[data-account-tab]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-account-tab]").forEach((b)=>b.classList.remove("is-active"));
+      document.querySelectorAll("[data-account-panel]").forEach((p)=>p.classList.remove("is-active"));
+      button.classList.add("is-active");
+      document.querySelector(`[data-account-panel="${button.dataset.accountTab}"]`)?.classList.add("is-active");
+    });
+  });
 }
 
-function setupAccountActions() {
-  const transferButton =
-    document.getElementById(
-      "accountTransferButton"
-    );
-
-  const productsButton =
-    document.getElementById(
-      "backToProductsButton"
-    );
-
-  if (transferButton) {
-    transferButton.addEventListener(
-      "click",
-      () => {
-        window.location.href =
-          "./transferencias.html";
-      }
-    );
-  }
-
-  if (productsButton) {
-    productsButton.addEventListener(
-      "click",
-      () => {
-        window.location.href =
-          "./productos.html";
-      }
-    );
-  }
-}
-
-function renderAccountPage() {
-  const cliente =
-    getAccountClient();
-
-  renderAccountIdentity(cliente);
-
-  if (!cliente.cuenta.existe) {
-    renderNoAccount(cliente);
-
+function renderAccount(data) {
+  const account = data.cuenta;
+  const content = document.getElementById("accountContent");
+  if (!account) {
+    content.innerHTML = `<article class="card dashboard-empty"><div class="dashboard-empty__icon">◫</div><h2>No tienes una cuenta activa</h2><p>Cuando se habilite una cuenta de ahorros aparecerá aquí.</p><a class="btn btn-primary" href="./productos.html">Ver mis productos</a></article>`;
     return;
   }
 
-  renderAccountHero(cliente);
-  renderAccountSummary(cliente);
-  renderAccountMovements(cliente);
-  renderPockets(cliente);
-  renderAccountDetails(cliente);
+  document.getElementById("accountNumber").textContent = `Cuenta •••• ${String(account.numero_cuenta).slice(-4)}`;
+  document.getElementById("accountBalance").textContent = accountMoney.format(Number(account.saldo_disponible));
+  document.getElementById("accountStatus").textContent = account.estado_cuenta;
 
-  setupAccountTabs();
-  setupAccountActions();
+  const inflows = data.movimientos.filter((m)=>m.naturaleza === "ENTRADA").reduce((a,m)=>a+Number(m.monto),0);
+  const outflows = data.movimientos.filter((m)=>m.naturaleza === "SALIDA").reduce((a,m)=>a+Number(m.monto),0);
+  document.getElementById("accountSummary").innerHTML = `
+    <article class="account-summary__card"><span class="account-summary__label">Saldo total</span><strong class="account-summary__value">${accountMoney.format(Number(account.saldo_total))}</strong></article>
+    <article class="account-summary__card"><span class="account-summary__label">Entradas recientes</span><strong class="account-summary__value text-success">+${accountMoney.format(inflows)}</strong></article>
+    <article class="account-summary__card"><span class="account-summary__label">Salidas recientes</span><strong class="account-summary__value text-danger">-${accountMoney.format(outflows)}</strong></article>`;
+
+  const list = document.getElementById("accountMovements");
+  list.innerHTML = data.movimientos.length ? data.movimientos.map((m)=>`<div class="movement-item ${m.naturaleza === "ENTRADA" ? "movement-item--income" : ""}"><div class="movement-item__icon">${m.naturaleza === "ENTRADA" ? "↓" : "↑"}</div><div><p class="movement-item__name">${m.descripcion}</p><p class="movement-item__meta">${accountDate(m.fecha_movimiento)} · ${m.estado_movimiento} · ${m.referencia}</p></div><div class="movement-item__amount ${m.naturaleza === "ENTRADA" ? "movement-item__amount--income" : ""}">${m.naturaleza === "ENTRADA" ? "+" : "-"}${accountMoney.format(Number(m.monto))}</div></div>`).join("") : `<div class="dashboard-empty"><h3>Sin movimientos</h3><p>Aún no hay actividad registrada en esta cuenta.</p></div>`;
+
+  const pockets = document.getElementById("pocketsGrid");
+  if (pockets) pockets.innerHTML = `<article class="card" style="grid-column:1/-1"><span class="badge badge-info">Próxima mejora</span><h3 style="margin-top:12px">Bolsillos de ahorro</h3><p class="text-secondary" style="margin-top:6px">La cuenta ya es persistente. Los bolsillos quedarán conectados en una migración posterior sin modificar tu saldo principal.</p></article>`;
+
+  const details = document.getElementById("accountDetails");
+  if (details) details.innerHTML = `
+    <div class="account-detail"><span class="account-detail__label">Número de cuenta</span><strong class="account-detail__value">${account.numero_cuenta}</strong></div>
+    <div class="account-detail"><span class="account-detail__label">Tipo</span><strong class="account-detail__value">${account.tipo_cuenta}</strong></div>
+    <div class="account-detail"><span class="account-detail__label">Estado</span><strong class="account-detail__value">${account.estado_cuenta}</strong></div>
+    <div class="account-detail"><span class="account-detail__label">Fecha de apertura</span><strong class="account-detail__value">${accountDate(account.fecha_apertura)}</strong></div>`;
 }
 
-document.addEventListener(
-  "DOMContentLoaded",
-  () => {
-    loadAccountClient();
-    renderAccountPage();
+document.addEventListener("DOMContentLoaded", async () => {
+  setupAccountTabs();
+  document.getElementById("accountTransferButton")?.addEventListener("click",()=>{window.location.href="./transferencias.html";});
+  document.getElementById("backToProductsButton")?.addEventListener("click",()=>{window.location.href="./productos.html";});
+  try {
+    const result = await window.sgcfApi("/portal/me");
+    renderAccount(result.data);
+  } catch (error) {
+    if (error.status === 401) window.location.href = "../auth/login.html";
+    else document.getElementById("accountContent").innerHTML = `<article class="card"><h2>No fue posible cargar la cuenta</h2><p>${error.message}</p></article>`;
   }
-);
+});

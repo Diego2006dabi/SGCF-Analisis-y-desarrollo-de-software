@@ -1,176 +1,38 @@
 "use strict";
 
-const profileState = {
-  clienteActivo: "miguel"
-};
+const formatDate = (value) => value ? new Intl.DateTimeFormat("es-CO", { dateStyle:"medium" }).format(new Date(value)) : "—";
 
-const SGCF_PERFILES_DEMO = {
-  miguel: {
-    correo: "miguel.lopez@demo.sgcf.com",
-    telefono: "+57 300 555 4582",
-    documento: "CC ••••••4582",
-    ciudad: "Bogotá",
-    direccion: "Dirección registrada",
-    fechaRegistro: "12 mar 2025"
-  },
+function maskDocument(type, value) {
+  const text=String(value || "");
+  return `${type || "DOC"} ••••••${text.slice(-4)}`;
+}
 
-  juliana: {
-    correo: "juliana.perez@demo.sgcf.com",
-    telefono: "+57 300 555 1204",
-    documento: "CC ••••••1204",
-    ciudad: "Bogotá",
-    direccion: "Dirección registrada",
-    fechaRegistro: "18 sep 2026"
-  },
+function renderProfile(data) {
+  const u=data.usuario;
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value ?? "—";};
+  set("profileAvatar",u.iniciales); set("profileName",u.nombreCompleto); set("profileClientId",u.id_cliente ? `CLI-${String(u.id_cliente).padStart(3,"0")}` : `USR-${u.id_usuario}`);
+  set("profileEmail",u.correo); set("profilePhone",u.telefono || "Sin teléfono registrado"); set("profileDocument",maskDocument(u.tipo_documento,u.numero_documento));
+  set("profileCity",String(u.direccion || "Bogotá D.C.").split(",")[0]); set("profileAddress",u.direccion || "Sin dirección registrada");
+  set("profileRegisterDate",formatDate(data.cuenta?.fecha_apertura || u.ultimo_acceso));
 
-  julian: {
-    correo: "julian.aguilera@demo.sgcf.com",
-    telefono: "+57 300 555 7214",
-    documento: "CC ••••••7214",
-    ciudad: "Medellín",
-    direccion: "Dirección registrada",
-    fechaRegistro: "03 jun 2026"
-  },
-
-  juanjose: {
-    correo: "juanjose.rojas@demo.sgcf.com",
-    telefono: "+57 300 555 9031",
-    documento: "CC ••••••9031",
-    ciudad: "Bogotá",
-    direccion: "Dirección registrada",
-    fechaRegistro: "22 ago 2026"
-  }
-};
-
-function loadProfileClient() {
-  const savedClient =
-    sessionStorage.getItem(
-      "sgcf-demo-client"
-    );
-
-  if (
-    savedClient
-    && SGCF_CLIENTES_DEMO[savedClient]
-  ) {
-    profileState.clienteActivo =
-      savedClient;
+  const grid=document.querySelector(".profile-grid");
+  if(grid && !document.getElementById("profileLicenseCard")){
+    const license=data.licencia;
+    const card=document.createElement("article");
+    card.id="profileLicenseCard"; card.className="profile-card";
+    card.innerHTML=`<h2 class="section-title">Licencia y credencial</h2><div style="min-height:150px;border:1px dashed var(--border-color);border-radius:18px;display:grid;place-items:center;text-align:center;color:var(--text-muted);margin:16px 0;background:var(--bg-main)">🖼️<br>Espacio reservado para imagen de licencia</div><div class="profile-data"><div class="profile-data__row"><span class="profile-data__label">Código</span><strong class="profile-data__value">${license?.codigo_licencia || "Pendiente"}</strong></div><div class="profile-data__row"><span class="profile-data__label">Tipo</span><strong class="profile-data__value">${license?.tipo_licencia || "SGCF Cliente"}</strong></div><div class="profile-data__row"><span class="profile-data__label">Estado</span><strong class="profile-data__value">${license?.estado_licencia || "PENDIENTE"}</strong></div><div class="profile-data__row"><span class="profile-data__label">Vencimiento</span><strong class="profile-data__value">${formatDate(license?.fecha_vencimiento)}</strong></div></div>`;
+    grid.appendChild(card);
   }
 }
 
-function getProfileClient() {
-  return SGCF_CLIENTES_DEMO[
-    profileState.clienteActivo
-  ];
+async function logout() {
+  try { await window.sgcfApi("/auth/logout",{method:"POST",body:"{}"}); } catch (_) {}
+  sessionStorage.clear(); window.location.href="../auth/login.html";
 }
 
-function getProfileData() {
-  return SGCF_PERFILES_DEMO[
-    profileState.clienteActivo
-  ];
-}
-
-function renderProfile() {
-  const cliente =
-    getProfileClient();
-
-  const perfil =
-    getProfileData();
-
-  document.getElementById(
-    "navbarUserName"
-  ).textContent =
-    cliente.nombre;
-
-  document.getElementById(
-    "navbarAvatar"
-  ).textContent =
-    cliente.iniciales;
-
-  document.getElementById(
-    "sidebarUserName"
-  ).textContent =
-    cliente.nombre;
-
-  document.getElementById(
-    "sidebarAvatar"
-  ).textContent =
-    cliente.iniciales;
-
-  document.getElementById(
-    "profileAvatar"
-  ).textContent =
-    cliente.iniciales;
-
-  document.getElementById(
-    "profileName"
-  ).textContent =
-    cliente.nombre;
-
-  document.getElementById(
-    "profileClientId"
-  ).textContent =
-    cliente.id;
-
-  document.getElementById(
-    "profileEmail"
-  ).textContent =
-    perfil.correo;
-
-  document.getElementById(
-    "profilePhone"
-  ).textContent =
-    perfil.telefono;
-
-  document.getElementById(
-    "profileDocument"
-  ).textContent =
-    perfil.documento;
-
-  document.getElementById(
-    "profileCity"
-  ).textContent =
-    perfil.ciudad;
-
-  document.getElementById(
-    "profileAddress"
-  ).textContent =
-    perfil.direccion;
-
-  document.getElementById(
-    "profileRegisterDate"
-  ).textContent =
-    perfil.fechaRegistro;
-}
-
-function setupProfileActions() {
-  document.getElementById(
-    "changePasswordButton"
-  ).addEventListener(
-    "click",
-    () => {
-      window.location.href =
-        "../auth/restablecer-password.html";
-    }
-  );
-
-  document.getElementById(
-    "logoutButton"
-  ).addEventListener(
-    "click",
-    () => {
-      sessionStorage.clear();
-
-      window.location.href =
-        "../auth/login.html";
-    }
-  );
-}
-
-document.addEventListener(
-  "DOMContentLoaded",
-  () => {
-    loadProfileClient();
-    renderProfile();
-    setupProfileActions();
-  }
-);
+document.addEventListener("DOMContentLoaded", async()=>{
+  document.getElementById("changePasswordButton")?.addEventListener("click",()=>{window.location.href="../auth/restablecer-password.html";});
+  document.getElementById("logoutButton")?.addEventListener("click",logout);
+  try { const result=await window.sgcfApi("/portal/me"); renderProfile(result.data); }
+  catch(error){ if(error.status===401)window.location.href="../auth/login.html"; else console.error(error); }
+});

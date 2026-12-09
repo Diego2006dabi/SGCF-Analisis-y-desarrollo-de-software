@@ -6,7 +6,8 @@ const express =
 const {
   loginUsuario,
   logoutUsuario,
-  perfilUsuario
+  perfilUsuario,
+  cambiarPasswordUsuario
 } = require(
   "../controllers/auth.controller"
 );
@@ -35,6 +36,12 @@ router.get(
   "/me",
   requireAuth,
   perfilUsuario
+);
+
+router.patch(
+  "/password",
+  requireAuth,
+  cambiarPasswordUsuario
 );
 
 module.exports =

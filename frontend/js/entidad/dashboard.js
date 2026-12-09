@@ -1,350 +1,43 @@
 "use strict";
 
-const entityCurrencyFormatter =
-  new Intl.NumberFormat(
-    "es-CO",
-    {
-      style: "currency",
-      currency: "COP",
-      maximumFractionDigits: 0
-    }
-  );
+const entityMoney = new Intl.NumberFormat("es-CO", { style:"currency", currency:"COP", maximumFractionDigits:0 });
+const entityDate = (value) => value ? new Intl.DateTimeFormat("es-CO", { dateStyle:"medium", timeStyle:"short" }).format(new Date(value)) : "—";
 
-function formatEntityCurrency(value) {
-  return entityCurrencyFormatter.format(
-    value
-  );
+function setText(id, value) { const el=document.getElementById(id); if(el)el.textContent=value; }
+
+async function renderDashboard() {
+  const [summaryRes, requestsRes, movesRes, supportsRes, meRes] = await Promise.all([
+    window.sgcfApi("/portal/admin/resumen"),
+    window.sgcfApi("/solicitudes"),
+    window.sgcfApi("/portal/admin/movimientos"),
+    window.sgcfApi("/portal/admin/soportes"),
+    window.sgcfApi("/portal/me")
+  ]);
+
+  const user=meRes.data.usuario; setText("entityWelcomeName",user.primerNombre); setText("navbarUserName",user.nombreCompleto); setText("sidebarUserName",user.nombreCompleto);
+  setText("navbarUserRole",user.roles.join(" · ")); setText("sidebarUserRole",user.roles.join(" · "));
+  setText("navbarAvatar",user.iniciales); setText("sidebarAvatar",user.iniciales);
+
+  const m=summaryRes.data;
+  setText("metricClients",m.clientesActivos); setText("metricRequests",m.solicitudesActivas); setText("metricPortfolio",entityMoney.format(m.saldoCartera));
+  setText("metricOverdue",`Consultas abiertas: ${m.inquietudesAbiertas}`); setText("metricAlerts",m.inquietudesAbiertas); setText("metricOperations",`${m.operacionesHoy} operaciones hoy`);
+
+  const requests=requestsRes.data || [];
+  const body=document.getElementById("requestsTableBody");
+  body.innerHTML=requests.length ? requests.slice(0,6).map((r)=>`<tr><td><strong>${r.numero_solicitud}</strong></td><td>${r.cliente_nombres} ${r.cliente_apellidos}</td><td>${r.producto_nombre}</td><td>${entityMoney.format(Number(r.monto_solicitado))}</td><td><span class="badge badge-info">${r.estado_solicitud}</span></td><td>${r.id_usuario_asesor || "—"}</td><td><button class="btn btn-light" type="button" data-request="${r.id_solicitud_credito}" style="min-height:34px;padding:0 12px">Ver</button></td></tr>`).join("") : `<tr><td colspan="7">No hay solicitudes registradas.</td></tr>`;
+
+  const supports=supportsRes.data || [];
+  document.getElementById("entityAlerts").innerHTML=supports.length ? supports.slice(0,5).map((s)=>`<article class="entity-alert"><div class="entity-alert__header"><div><p class="entity-alert__client">${s.nombres} ${s.apellidos}</p><p class="entity-alert__type">${s.asunto}</p></div><span class="badge ${s.estado_soporte === "ABIERTA" ? "badge-warning" : "badge-success"}">${s.estado_soporte}</span></div><p class="entity-alert__description">${s.mensaje}</p></article>`).join("") : `<article class="entity-alert"><p class="entity-alert__description">✅ No hay inquietudes abiertas en este momento.</p></article>`;
+
+  const moves=movesRes.data || [];
+  document.getElementById("entityOperations").innerHTML=moves.length ? moves.slice(0,6).map((op)=>`<article class="entity-operation"><div class="entity-operation__icon">${op.naturaleza === "ENTRADA" ? "↓" : "↑"}</div><div><p class="entity-operation__title">${op.nombres} ${op.apellidos}</p><p class="entity-operation__meta">${op.descripcion} · ${entityDate(op.fecha_movimiento)}</p><span class="badge badge-success" style="margin-top:5px">${op.estado_movimiento}</span></div><p class="entity-operation__amount">${entityMoney.format(Number(op.monto))}</p></article>`).join("") : `<article class="entity-operation"><div><p class="entity-operation__title">Sin movimientos</p><p class="entity-operation__meta">Las operaciones de clientes aparecerán aquí.</p></div></article>`;
+
+  body.querySelectorAll("[data-request]").forEach((button)=>button.addEventListener("click",()=>{sessionStorage.setItem("sgcf-entity-request-id",button.dataset.request);window.location.href="./solicitud-detalle.html";}));
 }
 
-function getSeverityBadge(
-  severity
-) {
-  const classes = {
-    ALTA: "badge-danger",
-    MEDIA: "badge-warning",
-    BAJA: "badge-info"
-  };
-
-  return classes[severity]
-    || "badge-primary";
-}
-
-function getOperationBadge(
-  status
-) {
-  const classes = {
-    COMPLETADA: "badge-success",
-    APLICADO: "badge-success",
-    EN_REVISION: "badge-warning",
-    RECHAZADA: "badge-danger"
-  };
-
-  return classes[status]
-    || "badge-info";
-}
-
-function renderEntityIdentity() {
-  const user =
-    SGCF_ENTIDAD_DEMO.usuarioInterno;
-
-  document.getElementById(
-    "entityWelcomeName"
-  ).textContent =
-    user.primerNombre;
-
-  document.getElementById(
-    "navbarUserName"
-  ).textContent =
-    user.nombre;
-
-  document.getElementById(
-    "navbarAvatar"
-  ).textContent =
-    user.iniciales;
-
-  document.getElementById(
-    "sidebarUserName"
-  ).textContent =
-    user.nombre;
-
-  document.getElementById(
-    "sidebarAvatar"
-  ).textContent =
-    user.iniciales;
-
-  document.getElementById(
-    "navbarUserRole"
-  ).textContent =
-    user.rol;
-
-  document.getElementById(
-    "sidebarUserRole"
-  ).textContent =
-    user.rol;
-}
-
-function renderEntityKPIs() {
-  const metrics =
-    SGCF_ENTIDAD_DEMO.metricas;
-
-  document.getElementById(
-    "metricClients"
-  ).textContent =
-    metrics.clientesActivos;
-
-  document.getElementById(
-    "metricRequests"
-  ).textContent =
-    metrics.solicitudesActivas;
-
-  document.getElementById(
-    "metricPortfolio"
-  ).textContent =
-    formatEntityCurrency(
-      metrics.saldoCartera
-    );
-
-  document.getElementById(
-    "metricAlerts"
-  ).textContent =
-    metrics.alertasPendientes;
-
-  document.getElementById(
-    "metricOperations"
-  ).textContent =
-    `${metrics.operacionesHoy} operaciones hoy`;
-
-  document.getElementById(
-    "metricOverdue"
-  ).textContent =
-    `Vencida: ${formatEntityCurrency(
-      metrics.carteraVencida
-    )}`;
-}
-
-function renderEntityRequests() {
-  const body =
-    document.getElementById(
-      "requestsTableBody"
-    );
-
-  body.innerHTML =
-    SGCF_ENTIDAD_DEMO.solicitudes
-      .map(
-        (request) => `
-          <tr>
-
-            <td>
-              <strong>
-                ${request.id}
-              </strong>
-            </td>
-
-            <td>
-              ${request.cliente}
-            </td>
-
-            <td>
-              ${request.producto}
-            </td>
-
-            <td>
-              ${formatEntityCurrency(
-                request.monto
-              )}
-            </td>
-
-            <td>
-              <span class="badge badge-info">
-                ${request.estado}
-              </span>
-            </td>
-
-            <td>
-              ${request.responsable}
-            </td>
-
-            <td>
-              <button
-                class="btn btn-light"
-                type="button"
-                data-request="${request.id}"
-                style="
-                  min-height: 34px;
-                  padding:
-                    0 12px;
-                "
-              >
-                Ver
-              </button>
-            </td>
-
-          </tr>
-        `
-      )
-      .join("");
-}
-
-function renderEntityAlerts() {
-  const container =
-    document.getElementById(
-      "entityAlerts"
-    );
-
-  container.innerHTML =
-    SGCF_ENTIDAD_DEMO.alertas
-      .map(
-        (alert) => `
-          <article class="entity-alert">
-
-            <div class="entity-alert__header">
-
-              <div>
-
-                <p class="entity-alert__client">
-                  ${alert.cliente}
-                </p>
-
-                <p class="entity-alert__type">
-                  ${alert.tipo}
-                </p>
-
-              </div>
-
-              <span
-                class="
-                  badge
-                  ${getSeverityBadge(
-                    alert.severidad
-                  )}
-                "
-              >
-                ${alert.severidad}
-              </span>
-
-            </div>
-
-            <p class="entity-alert__description">
-              ${alert.descripcion}
-            </p>
-
-          </article>
-        `
-      )
-      .join("");
-}
-
-function renderEntityOperations() {
-  const container =
-    document.getElementById(
-      "entityOperations"
-    );
-
-  container.innerHTML =
-    SGCF_ENTIDAD_DEMO.operaciones
-      .map(
-        (operation) => `
-          <article class="entity-operation">
-
-            <div class="entity-operation__icon">
-              $
-            </div>
-
-            <div>
-
-              <p class="entity-operation__title">
-                ${operation.cliente}
-              </p>
-
-              <p class="entity-operation__meta">
-                ${operation.tipo}
-                ·
-                ${operation.fecha}
-              </p>
-
-              <span
-                class="
-                  badge
-                  ${getOperationBadge(
-                    operation.estado
-                  )}
-                "
-                style="
-                  margin-top: 5px;
-                "
-              >
-                ${operation.estado}
-              </span>
-
-            </div>
-
-            <p class="entity-operation__amount">
-              ${formatEntityCurrency(
-                operation.monto
-              )}
-            </p>
-
-          </article>
-        `
-      )
-      .join("");
-}
-
-function setupDashboardNavigation() {
-  document.getElementById(
-    "requestsTableBody"
-  ).addEventListener(
-    "click",
-    (event) => {
-      const button =
-        event.target.closest(
-          "[data-request]"
-        );
-
-      if (!button) {
-        return;
-      }
-
-      sessionStorage.setItem(
-        "sgcf-entity-request-id",
-        button.dataset.request
-      );
-
-      window.location.href =
-        "./solicitud-detalle.html";
-    }
-  );
-
-  document.getElementById(
-    "viewAlertsButton"
-  ).addEventListener(
-    "click",
-    () => {
-      window.location.href =
-        "./seguridad.html";
-    }
-  );
-
-  document.getElementById(
-    "viewClientsButton"
-  ).addEventListener(
-    "click",
-    () => {
-      window.location.href =
-        "./clientes.html";
-    }
-  );
-}
-
-document.addEventListener(
-  "DOMContentLoaded",
-  () => {
-    renderEntityIdentity();
-    renderEntityKPIs();
-    renderEntityRequests();
-    renderEntityAlerts();
-    renderEntityOperations();
-
-    setupDashboardNavigation();
-  }
-);
+document.addEventListener("DOMContentLoaded", async()=>{
+  document.getElementById("viewAlertsButton")?.addEventListener("click",()=>{window.location.href="./seguridad.html";});
+  document.getElementById("viewClientsButton")?.addEventListener("click",()=>{window.location.href="./clientes.html";});
+  try { await renderDashboard(); }
+  catch(error){ if(error.status===401)window.location.href="../auth/login.html"; else console.error("Dashboard:",error); }
+});

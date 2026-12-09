@@ -80,6 +80,18 @@ const authRoutes =
     "./routes/auth.routes"
   );
 
+const portalRoutes =
+  require(
+    "./routes/portal.routes"
+  );
+
+const {
+  requireAuth,
+  requireRole
+} = require(
+  "./middleware/auth.middleware"
+);
+
 const app =
   express();
 
@@ -254,62 +266,79 @@ app.use(
 );
 
 app.use(
+  "/api/portal",
+  portalRoutes
+);
+
+app.use(
   "/api/schema",
+  requireRole("ADMINISTRADOR"),
   schemaRoutes
 );
 
 app.use(
   "/api/clientes",
+  requireRole("ADMINISTRADOR", "ANALISTA", "ASESOR", "FORMALIZACION", "SEGURIDAD", "AUDITORIA"),
   clienteRoutes
 );
 
 app.use(
   "/api/solicitudes",
+  requireRole("ADMINISTRADOR", "ANALISTA", "ASESOR", "FORMALIZACION", "SEGURIDAD", "AUDITORIA"),
   solicitudRoutes
 );
 
 app.use(
   "/api/productos-credito",
+  requireAuth,
   productoCreditoRoutes
 );
 
 app.use(
   "/api/documentos-solicitud",
+  requireRole("ADMINISTRADOR", "ANALISTA", "ASESOR", "FORMALIZACION", "AUDITORIA"),
   documentoSolicitudRoutes
 );
 
 app.use(
   "/api/evaluaciones-riesgo",
+  requireRole("ADMINISTRADOR", "ANALISTA", "SEGURIDAD", "AUDITORIA"),
   evaluacionRiesgoRoutes
 );
 
 app.use(
   "/api/decisiones-credito",
+  requireRole("ADMINISTRADOR", "ANALISTA", "AUDITORIA"),
   decisionCreditoRoutes
 );
 
 app.use(
   "/api/contratos",
+  requireRole("ADMINISTRADOR", "FORMALIZACION", "ANALISTA", "AUDITORIA"),
   contratoRoutes
 );
 
 app.use(
   "/api/cuotas",
+  requireRole("ADMINISTRADOR", "FORMALIZACION", "ANALISTA", "AUDITORIA"),
   cuotaRoutes
 );
 
 app.use(
   "/api/pagos",
+  requireRole("ADMINISTRADOR", "FORMALIZACION", "ANALISTA", "AUDITORIA"),
   pagoRoutes
 );
 
 app.use(
   "/api/aplicaciones-pago",
+  requireRole("ADMINISTRADOR", "FORMALIZACION", "ANALISTA", "AUDITORIA"),
   aplicacionPagoRoutes
 );
 
 app.use(
   "/api/auditoria",
+  requireRole("ADMINISTRADOR", "AUDITORIA"),
   auditoriaRoutes
 );
 

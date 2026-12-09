@@ -268,7 +268,62 @@ async function getUsuarioSesion(
   };
 }
 
+async function cambiarPassword(
+  idUsuario,
+  passwordActual,
+  passwordNueva
+) {
+  if (!passwordActual || !passwordNueva) {
+    const error = new Error(
+      "La contraseña actual y la nueva son obligatorias."
+    );
+    error.status = 400;
+    throw error;
+  }
+
+  if (String(passwordNueva).length < 10) {
+    const error = new Error(
+      "La nueva contraseña debe tener al menos 10 caracteres."
+    );
+    error.status = 400;
+    throw error;
+  }
+
+  if (String(passwordActual) === String(passwordNueva)) {
+    const error = new Error(
+      "La nueva contraseña debe ser diferente a la actual."
+    );
+    error.status = 400;
+    throw error;
+  }
+
+  const usuario = await authModel.findUsuarioById(idUsuario);
+
+  if (!usuario) {
+    const error = new Error("Usuario no encontrado.");
+    error.status = 404;
+    throw error;
+  }
+
+  const coincide = await bcrypt.compare(
+    String(passwordActual),
+    usuario.password_hash
+  );
+
+  if (!coincide) {
+    const error = new Error("La contraseña actual no es correcta.");
+    error.status = 401;
+    throw error;
+  }
+
+  const passwordHash = await bcrypt.hash(String(passwordNueva), 12);
+  await authModel.actualizarPassword(idUsuario, passwordHash);
+
+  return { updated: true };
+}
+
 module.exports = {
   login,
-  getUsuarioSesion
+  getUsuarioSesion,
+  cambiarPassword
 };

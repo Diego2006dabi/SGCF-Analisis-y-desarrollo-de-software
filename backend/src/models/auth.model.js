@@ -47,6 +47,7 @@ async function findUsuarioById(
           nombres,
           apellidos,
           correo,
+          password_hash,
           estado,
           intentos_fallidos,
           bloqueado_hasta,
@@ -146,11 +147,29 @@ async function limpiarIntentosFallidos(
   );
 }
 
+async function actualizarPassword(
+  idUsuario,
+  passwordHash
+) {
+  await pool.query(
+    `
+      UPDATE usuario
+      SET
+        password_hash = ?,
+        intentos_fallidos = 0,
+        bloqueado_hasta = NULL
+      WHERE id_usuario = ?
+    `,
+    [passwordHash, idUsuario]
+  );
+}
+
 module.exports = {
   findUsuarioByCorreo,
   findUsuarioById,
   findRolesByUsuarioId,
   incrementarIntentosFallidos,
   bloquearUsuario,
-  limpiarIntentosFallidos
+  limpiarIntentosFallidos,
+  actualizarPassword
 };

@@ -2,7 +2,8 @@
 
 const {
   login,
-  getUsuarioSesion
+  getUsuarioSesion,
+  cambiarPassword
 } = require(
   "../services/auth.service"
 );
@@ -122,8 +123,32 @@ async function perfilUsuario(
   }
 }
 
+async function cambiarPasswordUsuario(
+  req,
+  res,
+  next
+) {
+  try {
+    const { passwordActual, passwordNueva } = req.body;
+
+    await cambiarPassword(
+      req.session.usuario.id_usuario,
+      passwordActual,
+      passwordNueva
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Contraseña actualizada correctamente."
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   loginUsuario,
   logoutUsuario,
-  perfilUsuario
+  perfilUsuario,
+  cambiarPasswordUsuario
 };
