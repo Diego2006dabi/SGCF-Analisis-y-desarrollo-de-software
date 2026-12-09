@@ -1,11 +1,7 @@
 "use strict";
 
 async function sgcfApi(path, options = {}) {
-  const baseUrl =
-    window.SGCF_CONFIG?.API_BASE_URL ||
-    `${window.location.origin}/api`;
-
-  const response = await fetch(`${baseUrl}${path}`, {
+  const response = await fetch(`/api${path}`, {
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
@@ -15,23 +11,23 @@ async function sgcfApi(path, options = {}) {
   });
 
   let payload = null;
-
   try {
     payload = await response.json();
-  } catch (error) {
-    payload = {
-      success: false,
-      message: "El servidor devolvió una respuesta no válida."
-    };
+  } catch (_error) {
+    payload = { success: false, message: "Respuesta inválida del servidor." };
   }
 
   if (!response.ok) {
-    const error = new Error(
-      payload?.message || "Error al procesar la solicitud."
-    );
-
+    const error = new Error(payload.message || "No fue posible completar la operación.");
     error.status = response.status;
-    error.data = payload;
+    error.code = payload.code;
+
+    if (response.status === 401) {
+      sessionStorage.removeItem("sgcf-session-user");
+      const isLogin = window.location.pathname.includes("/auth/login.html");
+      if (!isLogin) window.location.href = "/frontend/pages/auth/login.html";
+    }
+
     throw error;
   }
 

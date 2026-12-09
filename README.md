@@ -1,41 +1,137 @@
 # SGCF — Sistema de Gestión de Créditos Financieros
 
-Beta académica SENA desarrollada con HTML/CSS/JavaScript, Node.js + Express y MySQL.
+Versión 2.0 reconstruida para demostración local rápida y revisión de código.
 
-## Ejecución rápida en Windows
+## Objetivo
 
-1. Verifica que MySQL Server esté iniciado y que exista el esquema `sgcf`.
-2. Si necesitas recrear la estructura base, abre `database/scripts/01_schema.sql` en MySQL Workbench y ejecútalo.
-3. Para datos base opcionales, ejecuta `database/scripts/04_seed.sql`.
-4. Ejecuta `PREPARAR_SGCF.bat` una sola vez para instalar dependencias y crear usuarios/roles beta.
-5. Ejecuta `INICIAR_SGCF.bat`.
-6. Abre `http://localhost:3000`.
+SGCF es una beta académica funcional que integra en una sola plataforma:
 
-## Usuario administrador beta
+- autenticación por sesión;
+- Portal Cliente;
+- Portal Entidad Financiera;
+- cuentas y movimientos ficticios persistentes;
+- transferencias internas;
+- solicitudes de crédito;
+- validación de expediente;
+- evaluación de riesgo;
+- decisión humana;
+- formalización y desembolso;
+- plan de cuotas y pago de cuota;
+- usuarios y control de acceso;
+- seguridad transaccional simulada;
+- auditoría.
 
-- Correo: `alejandro.acosta@sgcf.local`
-- Contraseña: definida en `backend/.env` mediante `SGCF_DEMO_PASSWORD`.
+Todos los valores monetarios son ficticios y se utilizan únicamente para demostración.
 
-## Backend disponible
+## Tecnologías
 
-- `/api/health`
-- `/api/auth`
-- `/api/clientes`
-- `/api/productos-credito`
-- `/api/solicitudes`
-- `/api/documentos-solicitud`
-- `/api/evaluaciones-riesgo`
-- `/api/decisiones-credito`
-- `/api/contratos`
-- `/api/cuotas`
-- `/api/pagos`
-- `/api/aplicaciones-pago`
-- `/api/auditoria`
+- Frontend: HTML5 + CSS3 + JavaScript Vanilla.
+- Backend: Node.js + Express.
+- Base de datos principal para la demo: MySQL local.
+- Conexión: `mysql2/promise`.
+- Autenticación: `express-session` + `bcryptjs`.
+- Seguridad HTTP: Helmet.
 
-## Seguridad
+No requiere React, Vue, Angular, Render ni TiDB para ejecutarse localmente.
 
-Las contraseñas de usuarios beta se almacenan con BCrypt. La contraseña de MySQL y las claves de sesión están únicamente en `.env`; `.env.example` no contiene credenciales reales.
+## Instalación rápida en Windows
 
-## Estado funcional
+1. Instala Node.js y MySQL Server.
+2. Asegúrate de que MySQL esté iniciado.
+3. Ejecuta `PREPARAR_SGCF.bat` una primera vez.
+4. Se creará `backend/.env`. Abre ese archivo y escribe la contraseña local de MySQL en `DB_PASSWORD` si aplica.
+5. Ejecuta nuevamente `PREPARAR_SGCF.bat`.
+6. Ejecuta `INICIAR_SGCF.bat`.
+7. Abre `http://localhost:3000`.
 
-El backend real cubre el flujo de crédito basado en las 14 tablas existentes. Algunas pantallas de banca digital (cuentas, transferencias, bolsillos, tarjetas, seguridad transaccional y notificaciones) continúan utilizando datos demostrativos hasta incorporar sus entidades persistentes en MySQL.
+Si quieres volver a los datos iniciales de la beta, ejecuta `REINICIAR_BD.bat`.
+
+## Usuarios demo
+
+Contraseña para todos los usuarios demo: `SGCF2026!Demo`
+
+### Entidad
+
+- `alejandro.acosta@sgcf.local` — ADMINISTRADOR
+- `laura.martinez@sgcf.local` — ANALISTA
+- `daniel.gomez@sgcf.local` — ASESOR
+- `sofia.ramirez@sgcf.local` — FORMALIZACION
+- `andres.torres@sgcf.local` — SEGURIDAD
+- `natalia.herrera@sgcf.local` — AUDITORIA
+
+### Clientes
+
+- `juliana.perez@sgcf.local`
+- `miguel.lopez@sgcf.local`
+- `julian.aguilera@sgcf.local`
+- `juan.rojas@sgcf.local`
+
+## Flujo funcional de crédito
+
+```text
+Cliente crea solicitud
+        ↓
+Entidad revisa solicitud
+        ↓
+Validación de expediente
+        ↓
+Evaluación de riesgo
+        ↓
+Pendiente de decisión
+        ↓
+Aprobar / Condicionar / Rechazar
+        ↓
+Formalización
+        ↓
+Contrato + plan de cuotas
+        ↓
+Desembolso ficticio a cuenta SGCF
+        ↓
+Pago de cuotas
+```
+
+Un cliente existente reutiliza la información vigente de su expediente. El sistema no vuelve a solicitar automáticamente datos que ya están registrados y válidos.
+
+## Rendimiento
+
+La versión anterior realizaba varias peticiones consecutivas al abrir algunas pantallas. Esta reconstrucción utiliza endpoints agregados para los dashboards y perfiles, reduce consultas repetidas de sesión mediante `sessionStorage` y ejecuta la base localmente para evitar latencia de red/cold starts.
+
+## Seguridad y GitHub
+
+`backend/.env` está ignorado por Git. Nunca subas contraseñas reales ni secretos.
+
+Se incluye `backend/.env.example` con valores seguros de ejemplo.
+
+## Estructura
+
+```text
+SGCF/
+├── backend/
+│   ├── scripts/
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       ├── services/
+│       └── utils/
+├── database/
+│   └── schema.sql
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   │   ├── core/
+│   │   ├── components/
+│   │   ├── cliente/
+│   │   └── entidad/
+│   └── pages/
+├── docs/
+├── PREPARAR_SGCF.bat
+├── INICIAR_SGCF.bat
+└── REINICIAR_BD.bat
+```
+
+## Reiniciar la base
+
+`REINICIAR_BD.bat` elimina exclusivamente la base local `sgcf` y vuelve a crear los datos ficticios de la beta. No lo utilices sobre una base que contenga información que quieras conservar.

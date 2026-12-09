@@ -1,16 +1,98 @@
 "use strict";
 
-const adminReqMoney=new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0});
-const adminReqDate=(v)=>v?new Intl.DateTimeFormat("es-CO",{dateStyle:"medium"}).format(new Date(v)):"—";
-function set(id,v){const el=document.getElementById(id);if(el)el.textContent=v;}
-function riskBadge(level){const s=String(level||"").toUpperCase();if(s.includes("ALTO"))return"badge-danger";if(s.includes("MEDIO"))return"badge-warning";return"badge-success";}
-function stage(status,evaluation,decision){if(decision)return 5;if(evaluation)return 4;const s=String(status||"").toLowerCase();if(s.includes("document"))return 2;if(s.includes("pre"))return 3;if(s.includes("formal"))return 6;if(s.includes("desemb"))return 7;return 1;}
-function renderProcess(current){const stages=[[1,"Solicitud creada","Registro inicial de la solicitud."],[2,"Documentación","Recepción y validación documental."],[3,"Preevaluación","Validación inicial del perfil."],[4,"Evaluación de riesgo","Análisis financiero y de riesgo."],[5,"Decisión","Aprobación o rechazo humano."],[6,"Formalización","Contrato y documentos finales."],[7,"Desembolso","Activación del crédito."]];document.getElementById("entityRequestProcess").innerHTML=stages.map(([n,t,d])=>`<div class="entity-request-process__item ${n<current?"is-complete":n===current?"is-current":""}"><div class="entity-request-process__dot">${n<current?"✓":n}</div><div><p class="entity-request-process__title">${t}</p><p class="entity-request-process__description">${d}</p></div></div>`).join("");}
+let requestData = null;
 
-async function load(){const id=sessionStorage.getItem("sgcf-entity-request-id");if(!id){window.location.href="./solicitudes.html";return;}const [requestRes,evalRes,docRes,decisionRes]=await Promise.all([window.sgcfApi(`/solicitudes/${id}`),window.sgcfApi(`/evaluaciones-riesgo/solicitud/${id}`).catch(()=>({data:[]})),window.sgcfApi(`/documentos-solicitud/solicitud/${id}`).catch(()=>({data:[]})),window.sgcfApi(`/decisiones-credito/solicitud/${id}`).catch(()=>({data:null}))]);const r=requestRes.data;const evaluations=Array.isArray(evalRes.data)?evalRes.data:[];const evaluation=evaluations[0]||null;const decision=decisionRes.data||null;set("entityRequestId",r.numero_solicitud);set("entityRequestTitle",r.producto_nombre);set("entityRequestClient",`${r.cliente_nombres} ${r.cliente_apellidos} · CLI-${String(r.id_cliente).padStart(3,"0")}`);set("entityRequestAmount",adminReqMoney.format(Number(r.monto_solicitado)));set("entityRequestStatus",r.estado_solicitud);const risk=document.getElementById("entityRequestRisk");risk.textContent=evaluation?`Riesgo ${evaluation.nivel_riesgo}`:"Riesgo pendiente";risk.className=`badge ${evaluation?riskBadge(evaluation.nivel_riesgo):"badge-info"}`;set("entityRequestResponsible",`USR-${r.id_usuario_asesor}`);set("entityRequestDate",adminReqDate(r.fecha_solicitud));set("entityRequestClientProducts","Consultar perfil");set("entityRequestClientAlerts",evaluation&&String(evaluation.nivel_riesgo).toUpperCase()==="ALTO"?1:0);
-  document.getElementById("entityRequestGeneralData").innerHTML=`<div class="entity-request-data__row"><span class="entity-request-data__label">Cliente</span><strong class="entity-request-data__value">${r.cliente_nombres} ${r.cliente_apellidos}</strong></div><div class="entity-request-data__row"><span class="entity-request-data__label">Producto</span><strong class="entity-request-data__value">${r.producto_nombre}</strong></div><div class="entity-request-data__row"><span class="entity-request-data__label">Monto</span><strong class="entity-request-data__value">${adminReqMoney.format(Number(r.monto_solicitado))}</strong></div><div class="entity-request-data__row"><span class="entity-request-data__label">Plazo</span><strong class="entity-request-data__value">${r.plazo_solicitado_meses} meses</strong></div><div class="entity-request-data__row"><span class="entity-request-data__label">Finalidad</span><strong class="entity-request-data__value">${r.finalidad_credito}</strong></div>`;
-  document.getElementById("entityRequestClientData").innerHTML=`<div class="entity-request-data__row"><span class="entity-request-data__label">Documento</span><strong class="entity-request-data__value">${r.tipo_documento} ${r.numero_documento}</strong></div><div class="entity-request-data__row"><span class="entity-request-data__label">Correo</span><strong class="entity-request-data__value">${r.cliente_correo}</strong></div><div class="entity-request-data__row"><span class="entity-request-data__label">Teléfono</span><strong class="entity-request-data__value">${r.cliente_telefono}</strong></div><div class="entity-request-data__row"><span class="entity-request-data__label">Ingresos</span><strong class="entity-request-data__value">${adminReqMoney.format(Number(r.ingresos_mensuales))}</strong></div><div class="entity-request-data__row"><span class="entity-request-data__label">Egresos</span><strong class="entity-request-data__value">${adminReqMoney.format(Number(r.egresos_mensuales))}</strong></div>`;
-  const docs=Array.isArray(docRes.data)?docRes.data:[];document.getElementById("entityRequestDocuments").innerHTML=docs.length?docs.map((d)=>`<article class="entity-request-document"><div><p class="entity-request-document__name">${d.nombre_archivo}</p><p class="entity-request-document__meta">${d.tipo_documento}</p></div><span class="badge badge-success">${d.estado_validacion}</span></article>`).join(""):`<div class="entity-request-note">Los documentos visuales del cliente se consultan desde su perfil 360°.</div>`;renderProcess(stage(r.estado_solicitud,evaluation,decision));
-  document.getElementById("viewRequestClientButton")?.addEventListener("click",()=>{sessionStorage.setItem("sgcf-entity-client-id",r.id_cliente);window.location.href="./cliente-detalle.html";});document.getElementById("goToEvaluationButton")?.addEventListener("click",()=>{sessionStorage.setItem("sgcf-entity-request-id",r.id_solicitud_credito);window.location.href="./evaluacion.html";});}
+function openDialog(title, html) {
+  document.getElementById("dialogTitle").textContent = title;
+  document.getElementById("dialogContent").innerHTML = html;
+  document.getElementById("workflowDialog").classList.add("is-open");
+}
 
-document.addEventListener("DOMContentLoaded",async()=>{try{await load();}catch(error){if(error.status===401)window.location.href="../auth/login.html";else document.getElementById("entityRequestDetailContent").innerHTML=`<article class="card"><h2>No fue posible cargar la solicitud</h2><p>${error.message}</p></article>`;}});
+function closeDialog() {
+  document.getElementById("workflowDialog").classList.remove("is-open");
+}
+
+async function showChecklist() {
+  const result = await window.sgcfApi(`/workflow/requests/${requestData.solicitud.id_solicitud_credito}/checklist`);
+  const data = result.data;
+  openDialog(
+    data.complete ? "Expediente completo" : "Requisitos pendientes",
+    `<div class="feedback ${data.complete ? "feedback--success" : "feedback--error"} is-visible">${data.existingClient ? "Cliente existente: SGCF reutiliza información vigente." : "Cliente sin expediente previo completo."}</div>
+     <div class="info-list">${data.requirements.map((item) => `<div class="info-row"><span>${item.complete ? "✓" : "!"} ${item.label}<br><small>${item.detail}</small></span><strong class="badge ${item.complete ? "badge--success" : "badge--danger"}">${item.complete ? "COMPLETO" : "PENDIENTE"}</strong></div>`).join("")}</div>`
+  );
+  return data;
+}
+
+async function requestInformation() {
+  openDialog("Solicitar información", `<form id="infoRequestForm" class="form-grid"><div class="form-group form-group--full"><label class="form-label">Información requerida</label><textarea id="infoMessage" class="form-control" placeholder="Ej. Actualizar comprobante de ingresos..."></textarea></div><div id="infoFeedback" class="feedback form-group--full"></div><button class="btn btn--primary form-group--full">Enviar solicitud de información</button></form>`);
+  document.getElementById("infoRequestForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    try {
+      await window.sgcfApi(`/workflow/requests/${requestData.solicitud.id_solicitud_credito}/request-information`, {
+        method: "POST",
+        body: JSON.stringify({ mensaje: document.getElementById("infoMessage").value })
+      });
+      window.sgcfUI.showFeedback("infoFeedback", "success", "El caso quedó en documentación pendiente.");
+    } catch (error) {
+      window.sgcfUI.showFeedback("infoFeedback", "error", error.message);
+    }
+  });
+}
+
+async function reassign() {
+  const users = (await window.sgcfApi("/workflow/internal-users")).data;
+  openDialog("Reasignar responsable", `<form id="reassignForm" class="form-grid"><div class="form-group form-group--full"><label class="form-label">Nuevo responsable</label><select id="responsibleSelect" class="form-control">${users.map((u) => `<option value="${u.id_usuario}">${u.nombres} ${u.apellidos} · ${u.roles}</option>`).join("")}</select></div><div id="reassignFeedback" class="feedback form-group--full"></div><button class="btn btn--primary form-group--full">Reasignar</button></form>`);
+  document.getElementById("reassignForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    try {
+      await window.sgcfApi(`/workflow/requests/${requestData.solicitud.id_solicitud_credito}/reassign`, {
+        method: "PATCH",
+        body: JSON.stringify({ id_usuario: Number(document.getElementById("responsibleSelect").value) })
+      });
+      window.sgcfUI.showFeedback("reassignFeedback", "success", "Responsable actualizado.");
+    } catch (error) {
+      window.sgcfUI.showFeedback("reassignFeedback", "error", error.message);
+    }
+  });
+}
+
+async function continueEvaluation() {
+  const checklist = await showChecklist();
+  if (!checklist.complete) return;
+  setTimeout(() => {
+    sessionStorage.setItem("sgcf-entity-request-id", requestData.solicitud.id_solicitud_credito);
+    window.location.href = "./evaluacion.html";
+  }, 300);
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const id = sessionStorage.getItem("sgcf-entity-request-id");
+  if (!id) return (window.location.href = "./solicitudes.html");
+  const { money, date, badgeClass, statusLabel } = window.sgcfFormat;
+  const { infoRows, empty } = window.sgcfUI;
+
+  try {
+    requestData = (await window.sgcfApi(`/workflow/requests/${id}`)).data;
+    const s = requestData.solicitud;
+    document.getElementById("requestNumber").textContent = s.numero_solicitud;
+    document.getElementById("requestHeroText").innerHTML = `${s.cliente_nombres} ${s.cliente_apellidos} · ${s.producto_nombre} · <span class="badge ${badgeClass(s.estado_solicitud)}">${statusLabel(s.estado_solicitud)}</span>`;
+    document.getElementById("requestData").innerHTML = infoRows([
+      ["Cliente", `${s.cliente_nombres} ${s.cliente_apellidos}`], ["Documento", `${s.tipo_documento} ${s.numero_documento}`],
+      ["Producto", s.producto_nombre], ["Monto solicitado", money(s.monto_solicitado)], ["Plazo", `${s.plazo_solicitado_meses} meses`],
+      ["Finalidad", s.finalidad_credito], ["Responsable", s.responsable?.trim() || "Sin asignar"], ["Fecha", date(s.fecha_solicitud)]
+    ]);
+
+    const docs = [...requestData.documentosSolicitud.map((d) => ({ name: d.nombre_archivo, state: d.estado_validacion, source: "Solicitud" })), ...requestData.documentosCliente.map((d) => ({ name: d.nombre, state: d.estado_validacion, source: "Expediente cliente" }))];
+    document.getElementById("requestDocuments").innerHTML = docs.length
+      ? docs.map((d) => `<div class="info-row"><span>${d.name}<br><small>${d.source}</small></span><strong class="badge ${badgeClass(d.state)}">${statusLabel(d.state)}</strong></div>`).join("")
+      : empty("No hay documentos registrados.");
+
+    document.getElementById("checkFileButton").addEventListener("click", showChecklist);
+    document.getElementById("requestInfoButton").addEventListener("click", requestInformation);
+    document.getElementById("reassignButton").addEventListener("click", reassign);
+    document.getElementById("evaluationButton").addEventListener("click", continueEvaluation);
+    document.getElementById("closeDialog").addEventListener("click", closeDialog);
+  } catch (error) {
+    console.error(error);
+  }
+});

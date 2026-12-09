@@ -1,48 +1,14 @@
 "use strict";
 
-const express =
-  require("express");
+const express = require("express");
+const controller = require("../controllers/auth.controller");
+const { asyncHandler } = require("../utils/http");
+const { requireAuth } = require("../middleware/auth");
 
-const {
-  loginUsuario,
-  logoutUsuario,
-  perfilUsuario,
-  cambiarPasswordUsuario
-} = require(
-  "../controllers/auth.controller"
-);
+const router = express.Router();
 
-const {
-  requireAuth
-} = require(
-  "../middleware/auth.middleware"
-);
+router.post("/login", asyncHandler(controller.login));
+router.post("/logout", asyncHandler(controller.logout));
+router.get("/me", requireAuth, asyncHandler(controller.me));
 
-const router =
-  express.Router();
-
-router.post(
-  "/login",
-  loginUsuario
-);
-
-router.post(
-  "/logout",
-  requireAuth,
-  logoutUsuario
-);
-
-router.get(
-  "/me",
-  requireAuth,
-  perfilUsuario
-);
-
-router.patch(
-  "/password",
-  requireAuth,
-  cambiarPasswordUsuario
-);
-
-module.exports =
-  router;
+module.exports = router;

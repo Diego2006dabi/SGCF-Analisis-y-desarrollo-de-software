@@ -1,15 +1,51 @@
 "use strict";
 
-const usersState={search:"",filter:"todos",rows:[],selected:null};
-const fmtDate=(v)=>v?new Intl.DateTimeFormat("es-CO",{dateStyle:"medium",timeStyle:"short"}).format(new Date(v)):"Nunca";
-function statusText(row){return Number(row.estado)===1?"ACTIVO":"INACTIVO";}
-function filtered(){const q=usersState.search.toLowerCase().trim();return usersState.rows.filter((u)=>{const txt=`${u.nombres} ${u.apellidos} ${u.correo} ${u.roles||""}`.toLowerCase();if(q&&!txt.includes(q))return false;if(usersState.filter==="activos")return Number(u.estado)===1;if(usersState.filter==="inactivos")return Number(u.estado)!==1;if(usersState.filter==="suspendidos")return false;if(usersState.filter==="administradores")return String(u.roles||"").includes("ADMINISTRADOR");return true;});}
-function renderSummary(){set("usersTotal",usersState.rows.length);set("usersActive",usersState.rows.filter((u)=>Number(u.estado)===1).length);set("usersSuspended",0);set("usersSessions",usersState.rows.filter((u)=>u.ultimo_acceso).length);}
-function set(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
-function renderTable(){const rows=filtered();set("usersResultCount",`${rows.length} usuarios`);document.getElementById("usersTableBody").innerHTML=rows.length?rows.map((u)=>`<tr><td><div class="users-user"><div class="users-user__avatar">${u.nombres.charAt(0)}${u.apellidos.charAt(0)}</div><div><p class="users-user__name">${u.nombres} ${u.apellidos}</p><p class="users-user__email">${u.correo}</p></div></div></td><td>USR-${String(u.id_usuario).padStart(4,"0")}</td><td>${u.roles||"SIN ROL"}</td><td>${u.id_cliente?"Clientes":"Entidad"}</td><td><span class="badge ${Number(u.estado)===1?"badge-success":"badge-danger"}">${statusText(u)}</span></td><td>${fmtDate(u.ultimo_acceso)}</td><td>${u.ultimo_acceso?1:0}</td><td><button class="btn btn-light" type="button" data-user="${u.id_usuario}" style="min-height:34px;padding:0 12px">Administrar</button></td></tr>`).join(""):`<tr><td colspan="8">No hay usuarios para mostrar.</td></tr>`;document.querySelectorAll("[data-user]").forEach((b)=>b.addEventListener("click",()=>openDetail(Number(b.dataset.user))));}
-function openDetail(id){const u=usersState.rows.find((x)=>Number(x.id_usuario)===id);if(!u)return;usersState.selected=u;set("userDetailAvatar",`${u.nombres.charAt(0)}${u.apellidos.charAt(0)}`);set("userDetailId",`USR-${String(u.id_usuario).padStart(4,"0")}`);set("userDetailName",`${u.nombres} ${u.apellidos}`);set("userDetailStatus",statusText(u));document.getElementById("userDetailStatus").className=`badge ${Number(u.estado)===1?"badge-success":"badge-danger"}`;document.getElementById("userDetailData").innerHTML=`<div class="user-detail__row"><span>Correo</span><strong>${u.correo}</strong></div><div class="user-detail__row"><span>Documento</span><strong>${u.tipo_documento} ${u.numero_documento}</strong></div><div class="user-detail__row"><span>Licencia</span><strong>${u.codigo_licencia||"Sin licencia"}</strong></div><div class="user-detail__row"><span>Estado licencia</span><strong>${u.estado_licencia||"—"}</strong></div><div class="user-detail__row"><span>Vencimiento</span><strong>${u.fecha_vencimiento?new Intl.DateTimeFormat("es-CO",{dateStyle:"medium"}).format(new Date(u.fecha_vencimiento)):"—"}</strong></div><div class="user-detail__row"><span>Inquietudes abiertas</span><strong>${u.inquietudes_abiertas||0}</strong></div><div style="margin-top:12px;min-height:120px;border:1px dashed var(--border-color);border-radius:14px;display:grid;place-items:center;color:var(--text-muted);text-align:center">🖼️ Espacio reservado para<br>credencial/licencia visual</div>`;document.getElementById("userDetailPermissions").innerHTML=String(u.roles||"SIN ROL").split(",").map((r)=>`<span class="user-permission">${r.trim()}</span>`).join("");document.getElementById("userDetailActivity").innerHTML=`<p class="text-secondary">Último acceso: ${fmtDate(u.ultimo_acceso)}</p>`;set("toggleUserStatusButton",Number(u.estado)===1?"Desactivar usuario":"Activar usuario");document.getElementById("userDetail").classList.add("is-open");document.getElementById("userDetailOverlay").classList.add("is-visible");}
-function closeDetail(){document.getElementById("userDetail").classList.remove("is-open");document.getElementById("userDetailOverlay").classList.remove("is-visible");}
-async function toggleStatus(){const u=usersState.selected;if(!u)return;const next=Number(u.estado)===1?0:1;try{const result=await window.sgcfApi(`/portal/admin/usuarios/${u.id_usuario}/estado`,{method:"PATCH",body:JSON.stringify({estado:next})});u.estado=result.data.estado;showFeedback("success",result.message);renderSummary();renderTable();openDetail(u.id_usuario);}catch(error){showFeedback("error",error.message);}}
-function showFeedback(type,msg){const el=document.getElementById("usersFeedback");el.className=`users-feedback users-feedback--${type} is-visible`;el.textContent=msg;}
+let users = [];
 
-document.addEventListener("DOMContentLoaded",async()=>{document.getElementById("usersSearchInput")?.addEventListener("input",(e)=>{usersState.search=e.target.value;renderTable();});document.querySelectorAll("[data-user-filter]").forEach((b)=>b.addEventListener("click",()=>{document.querySelectorAll("[data-user-filter]").forEach((x)=>x.classList.remove("is-active"));b.classList.add("is-active");usersState.filter=b.dataset.userFilter;renderTable();}));document.getElementById("closeUserDetail")?.addEventListener("click",closeDetail);document.getElementById("userDetailOverlay")?.addEventListener("click",closeDetail);document.getElementById("toggleUserStatusButton")?.addEventListener("click",toggleStatus);try{const result=await window.sgcfApi("/portal/admin/usuarios");usersState.rows=result.data||[];renderSummary();renderTable();}catch(error){if(error.status===401)window.location.href="../auth/login.html";else showFeedback("error",error.message);}});
+function metrics() {
+  const active = users.filter((u) => Number(u.estado) === 1).length;
+  const inactive = users.length - active;
+  const internal = users.filter((u) => !u.id_cliente).length;
+  const clients = users.filter((u) => u.id_cliente).length;
+  document.getElementById("userMetrics").innerHTML = `
+    <article class="metric-card metric-card--purple"><div class="metric-card__head"><span>Total usuarios</span><span class="metric-card__icon">◎</span></div><div class="metric-card__value">${users.length}</div><div class="metric-card__meta">Credenciales SGCF</div></article>
+    <article class="metric-card metric-card--green"><div class="metric-card__head"><span>Activos</span><span class="metric-card__icon">✓</span></div><div class="metric-card__value">${active}</div><div class="metric-card__meta">Acceso habilitado</div></article>
+    <article class="metric-card metric-card--gold"><div class="metric-card__head"><span>Entidad</span><span class="metric-card__icon">◇</span></div><div class="metric-card__value">${internal}</div><div class="metric-card__meta">Usuarios internos</div></article>
+    <article class="metric-card metric-card--red"><div class="metric-card__head"><span>Inactivos</span><span class="metric-card__icon">!</span></div><div class="metric-card__value">${inactive}</div><div class="metric-card__meta">Suspendidos/cancelados</div></article>`;
+  document.getElementById("usersCount").textContent = `${clients} clientes digitales · ${internal} internos`;
+}
+
+function render() {
+  const { dateTime } = window.sgcfFormat;
+  const term = document.getElementById("userSearch").value.trim().toLowerCase();
+  const filtered = users.filter((u) => `${u.nombres} ${u.apellidos} ${u.correo} ${u.roles}`.toLowerCase().includes(term));
+  document.getElementById("usersTable").innerHTML = filtered.map((u) => `<tr>
+    <td><strong>${u.nombres} ${u.apellidos}</strong><br><small>${u.correo}</small></td>
+    <td>${u.roles || "Sin rol"}</td><td>${u.id_cliente ? "Cliente" : "Entidad"}</td>
+    <td><span class="badge ${Number(u.estado) === 1 ? "badge--success" : "badge--danger"}">${Number(u.estado) === 1 ? "ACTIVO" : "INACTIVO"}</span></td>
+    <td>${dateTime(u.ultimo_acceso)}</td>
+    <td>${Number(u.estado) === 1
+      ? `<button class="btn btn--secondary" data-status="0" data-user="${u.id_usuario}">Suspender</button> <button class="btn btn--danger" data-status="0" data-user="${u.id_usuario}">Cancelar</button>`
+      : `<button class="btn btn--success" data-status="1" data-user="${u.id_usuario}">Aprobar / Activar</button>`}</td>
+  </tr>`).join("");
+
+  document.querySelectorAll("[data-user]").forEach((button) => button.addEventListener("click", async () => {
+    const status = Number(button.dataset.status);
+    if (!confirm(status === 1 ? "¿Activar este usuario?" : "¿Desactivar el acceso de este usuario?")) return;
+    try {
+      await window.sgcfApi(`/admin/users/${button.dataset.user}/status`, {
+        method: "PATCH",
+        body: JSON.stringify({ estado: status })
+      });
+      const target = users.find((u) => Number(u.id_usuario) === Number(button.dataset.user));
+      if (target) target.estado = status;
+      metrics(); render();
+    } catch (error) { alert(error.message); }
+  }));
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  users = (await window.sgcfApi("/admin/users")).data;
+  metrics(); render();
+  document.getElementById("userSearch").addEventListener("input", render);
+});

@@ -1,11 +1,41 @@
 "use strict";
 
-const clientsState={search:"",filter:"todos",rows:[]};
-const clientsMoney=new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0});
+let clients = [];
 
-function segmentFor(row){const income=Number(row.ingresos_mensuales||0);if(income>=10000000)return"Preferencial";if(income>=5000000)return"Plus";return"Estándar";}
-function riskFor(row){const margin=Number(row.ingresos_mensuales||0)-Number(row.egresos_mensuales||0);if(margin<=0)return["ALTO","badge-danger"];if(margin<2000000)return["MEDIO","badge-warning"];return["BAJO","badge-success"];}
-function filtered(){const q=clientsState.search.toLowerCase().trim();return clientsState.rows.filter((r)=>{const txt=`${r.nombres} ${r.apellidos} ${r.correo} ${r.numero_cuenta||""}`.toLowerCase();if(q&&!txt.includes(q))return false;if(clientsState.filter==="con-productos")return Number(r.creditos||0)>0||!!r.numero_cuenta;if(clientsState.filter==="sin-productos")return Number(r.creditos||0)===0&&!r.numero_cuenta;if(clientsState.filter==="con-alertas")return Number(r.egresos_mensuales||0)>Number(r.ingresos_mensuales||0)*.75;return true;});}
-function render(){const rows=filtered();document.getElementById("clientsResultCount").textContent=`${rows.length} clientes`;document.getElementById("clientsTableBody").innerHTML=rows.length?rows.map((r)=>{const risk=riskFor(r);return`<tr><td><div class="clients-user"><div class="clients-user__avatar">${r.nombres.charAt(0)}${r.apellidos.charAt(0)}</div><div><p class="clients-user__name">${r.nombres} ${r.apellidos}</p><p class="clients-user__email">${r.correo}</p></div></div></td><td>${segmentFor(r)}</td><td>Bogotá D.C.</td><td>${Number(r.solicitudes||0)+Number(r.creditos||0)+(r.numero_cuenta?1:0)}</td><td>${clientsMoney.format(Number(r.saldo_disponible||0))}</td><td>${Number(r.creditos||0)?"Crédito activo":"Sin deuda"}</td><td><span class="badge ${risk[1]}">${risk[0]}</span></td><td>${Number(r.egresos_mensuales||0)>Number(r.ingresos_mensuales||0)*.75?"1":"0"}</td><td><button class="btn btn-light" type="button" data-client="${r.id_cliente}" style="min-height:34px;padding:0 12px">Ver perfil</button></td></tr>`;}).join(""):`<tr><td colspan="9">No se encontraron clientes.</td></tr>`;document.querySelectorAll("[data-client]").forEach((b)=>b.addEventListener("click",()=>{sessionStorage.setItem("sgcf-entity-client-id",b.dataset.client);window.location.href="./cliente-detalle.html";}));}
+function renderClients() {
+  const { money } = window.sgcfFormat;
+  const term = document.getElementById("clientSearch").value.trim().toLowerCase();
+  const filtered = clients.filter((client) =>
+    `${client.nombres} ${client.apellidos} ${client.numero_documento} ${client.correo}`.toLowerCase().includes(term)
+  );
 
-document.addEventListener("DOMContentLoaded",async()=>{document.getElementById("clientsSearchInput")?.addEventListener("input",(e)=>{clientsState.search=e.target.value;render();});document.querySelectorAll("[data-client-filter]").forEach((b)=>b.addEventListener("click",()=>{document.querySelectorAll("[data-client-filter]").forEach((x)=>x.classList.remove("is-active"));b.classList.add("is-active");clientsState.filter=b.dataset.clientFilter;render();}));try{const result=await window.sgcfApi("/portal/admin/clientes");clientsState.rows=result.data||[];render();}catch(error){if(error.status===401)window.location.href="../auth/login.html";else document.getElementById("clientsTableBody").innerHTML=`<tr><td colspan="9">${error.message}</td></tr>`;}});
+  document.getElementById("clientsCount").textContent = `${filtered.length} clientes`;
+  document.getElementById("clientsTable").innerHTML = filtered.length
+    ? filtered.map((client) => `<tr>
+        <td><strong>${client.nombres} ${client.apellidos}</strong><br><small>${client.correo}</small></td>
+        <td>${client.tipo_documento} ${client.numero_documento}</td>
+        <td>${client.numero_cuenta ? `•••• ${String(client.numero_cuenta).slice(-4)}` : "—"}</td>
+        <td>${money(client.saldo_disponible)}</td>
+        <td>${client.solicitudes}</td><td>${client.creditos}</td>
+        <td><button class="btn btn--light" data-client="${client.id_cliente}">Ver detalle</button></td>
+      </tr>`).join("")
+    : `<tr><td colspan="7">No se encontraron clientes.</td></tr>`;
+
+  document.querySelectorAll("[data-client]").forEach((button) => {
+    button.addEventListener("click", () => {
+      sessionStorage.setItem("sgcf-entity-client-id", button.dataset.client);
+      window.location.href = "./cliente-detalle.html";
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const result = await window.sgcfApi("/admin/clients");
+    clients = result.data || [];
+    renderClients();
+    document.getElementById("clientSearch").addEventListener("input", renderClients);
+  } catch (error) {
+    console.error(error);
+  }
+});

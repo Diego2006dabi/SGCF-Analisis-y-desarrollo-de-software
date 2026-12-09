@@ -1,18 +1,73 @@
 "use strict";
 
-const detailMoney=new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0});
-const detailDate=(v)=>v?new Intl.DateTimeFormat("es-CO",{dateStyle:"medium"}).format(new Date(v)):"—";
-function set(id,v){const el=document.getElementById(id);if(el)el.textContent=v;}
-function badgeRisk(level){const s=String(level||"").toUpperCase();if(s.includes("ALTO"))return"badge-danger";if(s.includes("MEDIO"))return"badge-warning";return"badge-success";}
-
-function render(data){const c=data.cliente;const latestRisk=data.evaluaciones[0];const balance=Number(data.cuenta?.saldo_disponible||0);const debt=data.contratos.reduce((a,co)=>a+Number(co.monto_contrato||0),0)-data.pagos.reduce((a,p)=>a+Number(p.monto_pago||0),0);set("clientDetailAvatar",`${c.nombres.charAt(0)}${c.apellidos.charAt(0)}`);set("clientDetailId",`CLI-${String(c.id_cliente).padStart(3,"0")}`);set("clientDetailName",`${c.nombres} ${c.apellidos}`);set("clientDetailMeta",`${c.actividad_economica} · Bogotá D.C.`);set("clientDetailStatus",Number(c.estado)===1?"ACTIVO":"INACTIVO");const risk=document.getElementById("clientDetailRisk");risk.textContent=latestRisk?`Riesgo ${latestRisk.nivel_riesgo}`:"Riesgo sin evaluar";risk.className=`badge ${latestRisk?badgeRisk(latestRisk.nivel_riesgo):"badge-info"}`;set("clientMetricProducts",(data.cuenta?1:0)+data.contratos.length);set("clientMetricBalance",detailMoney.format(balance));set("clientMetricDebt",detailMoney.format(Math.max(debt,0)));set("clientMetricAlerts",latestRisk&&String(latestRisk.nivel_riesgo).toUpperCase().includes("ALTO")?1:0);
-  document.getElementById("generalData").innerHTML=`<div class="client-detail-row"><span class="client-detail-row__label">Documento</span><strong class="client-detail-row__value">${c.tipo_documento} ${c.numero_documento}</strong></div><div class="client-detail-row"><span class="client-detail-row__label">Correo</span><strong class="client-detail-row__value">${c.correo}</strong></div><div class="client-detail-row"><span class="client-detail-row__label">Teléfono</span><strong class="client-detail-row__value">${c.telefono}</strong></div><div class="client-detail-row"><span class="client-detail-row__label">Actividad económica</span><strong class="client-detail-row__value">${c.actividad_economica}</strong></div><div class="client-detail-row"><span class="client-detail-row__label">Ingresos</span><strong class="client-detail-row__value">${detailMoney.format(Number(c.ingresos_mensuales))}</strong></div><div class="client-detail-row"><span class="client-detail-row__label">Egresos</span><strong class="client-detail-row__value">${detailMoney.format(Number(c.egresos_mensuales))}</strong></div>`;
-  document.getElementById("clientProducts").innerHTML=(data.cuenta?`<article class="client-product-item"><div><p class="client-item__title">${data.cuenta.tipo_cuenta}</p><p class="client-item__meta">•••• ${String(data.cuenta.numero_cuenta).slice(-4)} · ${detailMoney.format(balance)}</p></div><span class="badge badge-success">${data.cuenta.estado_cuenta}</span></article>`:"")+data.contratos.map((co)=>`<article class="client-product-item"><div><p class="client-item__title">${co.producto}</p><p class="client-item__meta">${co.numero_contrato} · ${detailMoney.format(Number(co.monto_contrato))}</p></div><span class="badge badge-success">${co.estado_contrato}</span></article>`).join("") || `<div class="client-detail-empty">Sin productos activos.</div>`;
-  document.getElementById("clientRequests").innerHTML=data.solicitudes.length?data.solicitudes.map((s)=>`<article class="client-request-item"><div><p class="client-item__title">${s.numero_solicitud} · ${s.producto}</p><p class="client-item__meta">${detailMoney.format(Number(s.monto_solicitado))} · ${detailDate(s.fecha_solicitud)}</p></div><span class="badge badge-info">${s.estado_solicitud}</span></article>`).join(""):`<div class="client-detail-empty">No hay solicitudes.</div>`;
-  document.getElementById("clientPortfolio").innerHTML=data.contratos.length?data.contratos.map((co)=>`<article class="client-request-item"><div><p class="client-item__title">${co.numero_contrato}</p><p class="client-item__meta">${co.producto} · vence ${detailDate(co.fecha_vencimiento)}</p></div><span class="badge badge-success">${co.estado_contrato}</span></article>`).join(""):`<div class="client-detail-empty">No hay créditos formalizados.</div>`;
-  document.getElementById("clientOperations").innerHTML=data.movimientos.length?data.movimientos.slice(0,8).map((m)=>`<article class="client-request-item"><div><p class="client-item__title">${m.descripcion}</p><p class="client-item__meta">${detailDate(m.fecha_movimiento)} · ${m.referencia}</p></div><strong>${m.naturaleza==="ENTRADA"?"+":"-"}${detailMoney.format(Number(m.monto))}</strong></article>`).join(""):`<div class="client-detail-empty">No hay movimientos.</div>`;
-  document.getElementById("clientDocuments").innerHTML=data.documentos.length?data.documentos.map((d)=>`<article class="client-request-item"><div><p class="client-item__title">${d.nombre}</p><p class="client-item__meta">${d.categoria.replaceAll("_"," ")} · ${d.estado_validacion}</p></div><div style="width:72px;height:48px;border:1px dashed var(--border-color);border-radius:8px;display:grid;place-items:center;color:var(--text-muted)">🖼️</div></article>`).join(""):`<div class="client-detail-empty">No hay documentos.</div>`;
-  document.getElementById("clientAlerts").innerHTML=latestRisk?`<article class="client-request-item"><div><p class="client-item__title">Evaluación de riesgo</p><p class="client-item__meta">Puntaje ${latestRisk.puntaje_riesgo} · ${latestRisk.resultado_evaluacion}</p></div><span class="badge ${badgeRisk(latestRisk.nivel_riesgo)}">${latestRisk.nivel_riesgo}</span></article>`:`<div class="client-detail-empty">Sin evaluaciones de riesgo registradas.</div>`;
+function metricCard(label, value, color, icon, meta) {
+  return `<article class="metric-card metric-card--${color}"><div class="metric-card__head"><span>${label}</span><span class="metric-card__icon">${icon}</span></div><div class="metric-card__value">${value}</div><div class="metric-card__meta">${meta}</div></article>`;
 }
 
-document.addEventListener("DOMContentLoaded",async()=>{const id=sessionStorage.getItem("sgcf-entity-client-id");if(!id){window.location.href="./clientes.html";return;}try{const result=await window.sgcfApi(`/portal/admin/clientes/${id}`);render(result.data);}catch(error){if(error.status===401)window.location.href="../auth/login.html";else document.getElementById("clientDetailContent").innerHTML=`<article class="card"><h2>No fue posible cargar el cliente</h2><p>${error.message}</p></article>`;}});
+function setupTabs() {
+  document.querySelectorAll("[data-tab]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-tab]").forEach((b) => b.classList.remove("is-active"));
+      document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.remove("is-active"));
+      button.classList.add("is-active");
+      document.getElementById(`panel-${button.dataset.tab}`).classList.add("is-active");
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const id = sessionStorage.getItem("sgcf-entity-client-id");
+  if (!id) return (window.location.href = "./clientes.html");
+
+  const { money, date, dateTime, badgeClass, statusLabel } = window.sgcfFormat;
+  const { infoRows, empty, operationRow } = window.sgcfUI;
+
+  try {
+    const result = await window.sgcfApi(`/admin/clients/${id}`);
+    const data = result.data;
+    const c = data.cliente;
+
+    document.getElementById("clientName").textContent = `${c.nombres} ${c.apellidos}`;
+    document.getElementById("clientMeta").textContent = `${c.actividad_economica || "Sin actividad económica"} · ${c.tipo_documento} ${c.numero_documento}`;
+
+    const debt = data.contratos.reduce((sum, contract) => sum + Number(contract.monto_contrato || 0), 0);
+    const highRisk = data.evaluaciones.filter((evaluation) => String(evaluation.nivel_riesgo).toUpperCase() === "ALTO").length;
+    document.getElementById("clientMetrics").innerHTML = [
+      metricCard("Productos", (data.cuenta ? 1 : 0) + data.contratos.length, "purple", "▣", "Cuenta y créditos"),
+      metricCard("Saldo disponible", money(data.cuenta?.saldo_disponible), "green", "$", "Cuenta transaccional"),
+      metricCard("Créditos", money(debt), "gold", "◇", `${data.contratos.length} contrato(s)`),
+      metricCard("Alertas", highRisk, "red", "!", "Evaluaciones de riesgo alto")
+    ].join("");
+
+    document.getElementById("panel-resumen").innerHTML = infoRows([
+      ["Documento", `${c.tipo_documento} ${c.numero_documento}`],
+      ["Correo", c.correo], ["Teléfono", c.telefono], ["Dirección", c.direccion],
+      ["Actividad económica", c.actividad_economica], ["Ingresos mensuales", money(c.ingresos_mensuales)],
+      ["Egresos mensuales", money(c.egresos_mensuales)], ["Estado", Number(c.estado) === 1 ? "ACTIVO" : "INACTIVO"]
+    ]);
+
+    document.getElementById("panel-productos").innerHTML = data.cuenta
+      ? `<article class="client-balance-card"><span>Cuenta activa</span><h2>${money(data.cuenta.saldo_disponible)}</h2><p>Cuenta •••• ${String(data.cuenta.numero_cuenta).slice(-4)} · ${data.cuenta.tipo_cuenta}</p></article>`
+      : empty("El cliente no tiene cuenta activa.");
+
+    document.getElementById("panel-solicitudes").innerHTML = data.solicitudes.length
+      ? data.solicitudes.map((s) => `<div class="operation-row"><div class="operation-icon operation-icon--out">◉</div><div class="operation-copy"><strong>${s.numero_solicitud} · ${s.producto_nombre}</strong><span>${date(s.fecha_solicitud)} · ${money(s.monto_solicitado)}</span></div><div class="operation-amount"><small class="badge ${badgeClass(s.estado_solicitud)}">${statusLabel(s.estado_solicitud)}</small></div></div>`).join("")
+      : empty("No hay solicitudes registradas.");
+
+    document.getElementById("panel-creditos").innerHTML = data.contratos.length
+      ? data.contratos.map((co) => `<div class="operation-row"><div class="operation-icon operation-icon--in">$</div><div class="operation-copy"><strong>${co.numero_contrato} · ${co.producto_nombre}</strong><span>${money(co.monto_contrato)} · ${date(co.fecha_vencimiento)}</span></div><div class="operation-amount"><small class="badge ${badgeClass(co.estado_contrato)}">${statusLabel(co.estado_contrato)}</small></div></div>`).join("")
+      : empty("No hay créditos formalizados.");
+
+    document.getElementById("panel-operaciones").innerHTML = data.movimientos.length ? data.movimientos.map(operationRow).join("") : empty("No hay operaciones.");
+    document.getElementById("panel-documentos").innerHTML = data.documentos.length
+      ? data.documentos.map((doc) => `<div class="info-row"><span>${doc.nombre}<br><small>${doc.categoria}</small></span><strong class="badge ${badgeClass(doc.estado_validacion)}">${statusLabel(doc.estado_validacion)}</strong></div>`).join("")
+      : empty("No hay documentos.");
+    document.getElementById("panel-alertas").innerHTML = data.evaluaciones.length
+      ? data.evaluaciones.map((e) => `<div class="info-row"><span>${e.numero_solicitud}<br><small>${dateTime(e.fecha_evaluacion)}</small></span><strong class="badge ${badgeClass(e.nivel_riesgo)}">Riesgo ${e.nivel_riesgo}</strong></div>`).join("")
+      : empty("Sin evaluaciones de riesgo registradas.");
+
+    setupTabs();
+  } catch (error) {
+    console.error(error);
+  }
+});

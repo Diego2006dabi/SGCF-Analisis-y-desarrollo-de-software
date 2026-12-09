@@ -1,154 +1,45 @@
 "use strict";
 
-const {
-  login,
-  getUsuarioSesion,
-  cambiarPassword
-} = require(
-  "../services/auth.service"
-);
+const authService = require("../services/auth.service");
+const { ok } = require("../utils/http");
+const { audit } = require("../utils/audit");
 
-async function loginUsuario(
-  req,
-  res,
-  next
-) {
-  try {
-    const {
-      correo,
-      password
-    } = req.body;
+async function login(req, res) {
+  const user = await authService.login(req.body.correo, req.body.password);
+  req.session.user = user;
 
-    const usuario =
-      await login(
-        correo,
-        password
-      );
+  await audit({
+    userId: user.id_usuario,
+    action: "LOGIN",
+    entity: "usuario",
+    entityId: user.id_usuario,
+    ip: req.ip
+  });
 
-    req.session.usuario = {
-      id_usuario:
-        usuario.id_usuario,
-
-      correo:
-        usuario.correo,
-
-      nombres:
-        usuario.nombres,
-
-      apellidos:
-        usuario.apellidos,
-
-      roles:
-        usuario.roles.map(
-          (rol) =>
-            rol.nombre
-        )
-    };
-
-    return res
-      .status(200)
-      .json({
-        success: true,
-        message:
-          "Inicio de sesión correcto.",
-        data: usuario
-      });
-  } catch (error) {
-    return next(error);
-  }
+  return ok(res, user, "Inicio de sesión correcto.");
 }
 
-async function logoutUsuario(
-  req,
-  res,
-  next
-) {
-  try {
-    if (
-      !req.session
-    ) {
-      return res
-        .status(200)
-        .json({
-          success: true,
-          message:
-            "Sesión finalizada."
-        });
-    }
+async function logout(req, res) {
+  const userId = req.session?.user?.id_usuario || null;
 
-    req.session.destroy(
-      (error) => {
-        if (error) {
-          return next(error);
-        }
-
-        res.clearCookie(
-          "sgcf.sid"
-        );
-
-        return res
-          .status(200)
-          .json({
-            success: true,
-            message:
-              "Sesión finalizada correctamente."
-          });
-      }
-    );
-  } catch (error) {
-    return next(error);
-  }
-}
-
-async function perfilUsuario(
-  req,
-  res,
-  next
-) {
-  try {
-    const usuario =
-      await getUsuarioSesion(
-        req.session.usuario
-          .id_usuario
-      );
-
-    return res
-      .status(200)
-      .json({
-        success: true,
-        data: usuario
-      });
-  } catch (error) {
-    return next(error);
-  }
-}
-
-async function cambiarPasswordUsuario(
-  req,
-  res,
-  next
-) {
-  try {
-    const { passwordActual, passwordNueva } = req.body;
-
-    await cambiarPassword(
-      req.session.usuario.id_usuario,
-      passwordActual,
-      passwordNueva
-    );
-
-    return res.status(200).json({
-      success: true,
-      message: "Contraseña actualizada correctamente."
+  if (userId) {
+    await audit({
+      userId,
+      action: "LOGOUT",
+      entity: "usuario",
+      entityId: userId,
+      ip: req.ip
     });
-  } catch (error) {
-    return next(error);
   }
+
+  return req.session.destroy(() => {
+    res.clearCookie("sgcf.sid");
+    return ok(res, null, "Sesión cerrada correctamente.");
+  });
 }
 
-module.exports = {
-  loginUsuario,
-  logoutUsuario,
-  perfilUsuario,
-  cambiarPasswordUsuario
-};
+async function me(req, res) {
+  return ok(res, req.session.user);
+}
+
+module.exports = { login, logout, me };

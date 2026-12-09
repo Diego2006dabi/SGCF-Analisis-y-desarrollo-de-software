@@ -1,10 +1,13 @@
 @echo off
-chcp 65001 >nul
-cd /d "%~dp0backend"
+setlocal
+cd /d "%~dp0\backend"
+
+echo ============================================
+echo   SGCF - SERVIDOR LOCAL
+echo ============================================
+echo URL: http://localhost:3000
+echo Cierra esta ventana para detener el servidor.
 echo.
-echo ==========================================
-echo  SGCF - Iniciando sistema
- echo ==========================================
-echo.
+
 call npm run dev
 pause

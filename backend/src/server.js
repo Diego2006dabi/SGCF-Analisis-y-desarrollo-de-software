@@ -3,72 +3,24 @@
 require("dotenv").config();
 
 const app = require("./app");
+const { testDatabaseConnection } = require("./config/database");
 
-const {
-  testDatabaseConnection
-} = require("./config/database");
+const port = Number(process.env.PORT || 3000);
 
-const PORT =
-  Number(process.env.PORT) || 3000;
-
-async function startServer() {
+async function start() {
   try {
-    const database =
-      await testDatabaseConnection();
-
-    console.log("");
+    const database = await testDatabaseConnection();
     console.log(
-      "========================================="
+      `SGCF conectado a MySQL: ${database.database} | ${database.serverTime}`
     );
 
-    console.log(
-      " SGCF - Sistema de Gestion de Creditos"
-    );
-
-    console.log(
-      "========================================="
-    );
-
-    console.log(
-      `Base de datos conectada: ${database.database}`
-    );
-
-    app.listen(
-      PORT,
-      () => {
-        console.log(
-          `Servidor: http://localhost:${PORT}`
-        );
-
-        console.log(
-          `Health: http://localhost:${PORT}/api/health`
-        );
-
-        console.log(
-          "========================================="
-        );
-
-        console.log("");
-      }
-    );
+    app.listen(port, () => {
+      console.log(`SGCF disponible en http://localhost:${port}`);
+    });
   } catch (error) {
-    console.error("");
-    console.error(
-      "No fue posible iniciar SGCF."
-    );
-
-    console.error(
-      "Error de conexion MySQL:"
-    );
-
-    console.error(
-      error.message
-    );
-
-    console.error("");
-
+    console.error("No fue posible iniciar SGCF:", error.message);
     process.exit(1);
   }
 }
 
-startServer();
+start();

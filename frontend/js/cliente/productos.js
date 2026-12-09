@@ -1,15 +1,30 @@
 "use strict";
 
-const productsMoney=new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0});
+async function loadProducts() {
+  const { money, date, badgeClass, statusLabel } = window.sgcfFormat;
+  const data = (await window.sgcfApi("/client/products")).data;
+  const blocks = [];
 
-function renderProducts(data){
-  const user=data.usuario; const grid=document.getElementById("productsGrid"); const summary=document.getElementById("productsSummary");
-  const welcome=document.getElementById("productsWelcomeName"); if(welcome)welcome.textContent=user.primerNombre;
-  const items=[];
-  if(data.cuenta)items.push({type:"cuenta",icon:"◫",title:data.cuenta.tipo_cuenta,status:data.cuenta.estado_cuenta,main:productsMoney.format(Number(data.cuenta.saldo_disponible)),meta:`Cuenta •••• ${String(data.cuenta.numero_cuenta).slice(-4)}`,href:"./cuenta.html",cls:"product-card--account"});
-  data.productos.filter((p)=>p.tipo==="prestamo").forEach((p)=>items.push({type:"prestamo",icon:"$",title:p.nombre,status:p.estado,main:"Crédito activo",meta:"Consulta cuotas, saldo y próximos pagos",href:"./prestamo.html",cls:"product-card--loan"}));
-  summary.innerHTML=`<article class="card"><span class="text-secondary">Productos activos</span><strong style="display:block;font-size:2rem;margin-top:6px">${items.length}</strong></article><article class="card"><span class="text-secondary">Saldo disponible</span><strong style="display:block;font-size:1.35rem;margin-top:6px">${productsMoney.format(Number(data.cuenta?.saldo_disponible||0))}</strong></article><article class="card"><span class="text-secondary">Solicitudes</span><strong style="display:block;font-size:2rem;margin-top:6px">${data.solicitudes.length}</strong></article>`;
-  grid.innerHTML=items.length?items.map((p,i)=>`<article class="card product-card ${p.cls||""} fade-up stagger-${Math.min(i+1,6)}"><div class="product-card__icon">${p.icon}</div><span class="badge badge-success">${p.status}</span><h2 class="product-card__title">${p.title}</h2><p class="product-card__amount">${p.main}</p><p class="text-secondary">${p.meta}</p><a class="btn btn-light" style="margin-top:18px" href="${p.href}">Ver detalle →</a></article>`).join(""):`<article class="card"><h2>Sin productos activos</h2><p class="text-secondary">Puedes iniciar una solicitud de crédito desde el módulo Solicitudes.</p><a class="btn btn-primary" href="./solicitudes.html">Solicitar crédito</a></article>`;
+  if (data.account) {
+    blocks.push(`<article class="client-balance-card" style="margin-bottom:20px"><span>${data.account.tipo_cuenta}</span><h2>${money(data.account.saldo_disponible)}</h2><p>Cuenta •••• ${String(data.account.numero_cuenta).slice(-4)} · ${data.account.estado_cuenta}</p></article>`);
+  }
+
+  if (data.contracts.length) {
+    blocks.push(`<div class="client-grid">${data.contracts.map((co) => `<article class="card section-card"><span class="page-eyebrow">Crédito activo</span><h2>${co.producto_nombre}</h2><p><strong>${co.numero_contrato}</strong></p><div class="info-list"><div class="info-row"><span>Monto original</span><strong>${money(co.monto_contrato)}</strong></div><div class="info-row"><span>Próxima cuota</span><strong>${co.proxima_cuota_monto ? money(co.proxima_cuota_monto) : "Al día"}</strong></div><div class="info-row"><span>Vencimiento</span><strong>${date(co.proxima_cuota_fecha)}</strong></div><div class="info-row"><span>Estado</span><strong class="badge ${badgeClass(co.estado_contrato)}">${statusLabel(co.estado_contrato)}</strong></div></div>${co.proxima_cuota_id ? `<button class="btn btn--primary" data-pay="${co.id_contrato}" style="margin-top:16px">Pagar próxima cuota</button>` : ""}</article>`).join("")}</div>`);
+  } else {
+    blocks.push(window.sgcfUI.empty("No tienes créditos formalizados."));
+  }
+
+  document.getElementById("productsContent").innerHTML = blocks.join("");
+
+  document.querySelectorAll("[data-pay]").forEach((button) => button.addEventListener("click", async () => {
+    if (!confirm("¿Pagar la próxima cuota con el saldo de tu cuenta SGCF?")) return;
+    try {
+      const result = await window.sgcfApi(`/client/loans/${button.dataset.pay}/pay-next`, { method: "POST" });
+      alert(`Pago completado por ${money(result.data.amount)}.`);
+      await loadProducts();
+    } catch (error) { alert(error.message); }
+  }));
 }
 
-document.addEventListener("DOMContentLoaded",async()=>{try{const result=await window.sgcfApi("/portal/me");renderProducts(result.data);}catch(error){if(error.status===401)window.location.href="../auth/login.html";else console.error(error);}});
+document.addEventListener("DOMContentLoaded", loadProducts);

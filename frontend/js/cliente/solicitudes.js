@@ -1,14 +1,53 @@
 "use strict";
 
-const requestState={portal:null,products:[]};
-const reqMoney=new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0});
-const reqDate=(v)=>v?new Intl.DateTimeFormat("es-CO",{dateStyle:"medium"}).format(new Date(v)):"—";
+let products = [];
 
-function stateBadge(status){const s=String(status||"").toLowerCase();if(s.includes("aprob"))return"badge-success";if(s.includes("rechaz"))return"badge-danger";if(s.includes("pend")||s.includes("registr"))return"badge-warning";return"badge-info";}
-function renderRequests(){const data=requestState.portal;const name=document.getElementById("requestsUserName");if(name)name.textContent=data.usuario.primerNombre;const grid=document.getElementById("requestsGrid");grid.innerHTML=data.solicitudes.length?data.solicitudes.map((s,i)=>`<article class="card fade-up stagger-${Math.min(i+1,6)}"><div class="flex justify-between items-center"><span class="badge ${stateBadge(s.estado_solicitud)}">${s.estado_solicitud}</span><small class="text-secondary">${s.numero_solicitud}</small></div><h2 style="margin-top:16px">${s.producto}</h2><p style="font-size:1.45rem;font-weight:800;margin-top:10px">${reqMoney.format(Number(s.monto_solicitado))}</p><p class="text-secondary" style="margin-top:6px">${s.plazo_solicitado_meses} meses · ${reqDate(s.fecha_solicitud)}</p><button class="btn btn-light" type="button" style="margin-top:18px" data-request-id="${s.id_solicitud_credito}">Ver solicitud →</button></article>`).join(""):`<article class="card"><h2>Aún no tienes solicitudes</h2><p class="text-secondary">Puedes iniciar una nueva solicitud de crédito.</p></article>`;grid.querySelectorAll("[data-request-id]").forEach((b)=>b.addEventListener("click",()=>{sessionStorage.setItem("sgcf-client-request-id",b.dataset.requestId);window.location.href="./solicitud-detalle.html";}));}
-function fillProducts(){const select=document.getElementById("requestProduct");select.innerHTML=`<option value="">Selecciona un producto</option>`+requestState.products.filter((p)=>Number(p.estado)===1).map((p)=>`<option value="${p.id_producto_credito}" data-min="${p.monto_minimo}" data-max="${p.monto_maximo}" data-term-min="${p.plazo_minimo_meses}" data-term-max="${p.plazo_maximo_meses}">${p.nombre}</option>`).join("");}
-function showForm(show){document.getElementById("newRequestSection").classList.toggle("hidden",!show);if(show)document.getElementById("newRequestSection").scrollIntoView({behavior:"smooth",block:"start"});}
-function feedback(type,msg){const el=document.getElementById("requestFeedback");el.className=`request-feedback request-feedback--${type} is-visible`;el.textContent=msg;}
-async function submit(event){event.preventDefault();const product=document.getElementById("requestProduct");const amount=Number(document.getElementById("requestAmount").value);const term=Number(document.getElementById("requestTerm").value);const purpose=document.getElementById("requestPurpose").value.trim();const comments=document.getElementById("requestComments").value.trim();if(!product.value||!amount||!term||!purpose)return feedback("error","Completa producto, monto, plazo y finalidad.");try{const result=await window.sgcfApi("/portal/solicitudes",{method:"POST",body:JSON.stringify({id_producto_credito:Number(product.value),monto_solicitado:amount,plazo_solicitado_meses:term,finalidad_credito:purpose,observaciones:comments})});feedback("success",`✅ ${result.message} ${result.data.numero_solicitud}`);const refreshed=await window.sgcfApi("/portal/me");requestState.portal=refreshed.data;renderRequests();event.target.reset();setTimeout(()=>showForm(false),900);}catch(error){feedback("error",error.message);}}
+async function loadRequests() {
+  const { money, date, badgeClass, statusLabel } = window.sgcfFormat;
+  const rows = (await window.sgcfApi("/client/requests")).data;
+  document.getElementById("clientRequests").innerHTML = rows.length
+    ? rows.map((s) => `<article class="card section-card" style="margin-bottom:16px"><div class="section-head"><div><span class="page-eyebrow">${s.numero_solicitud}</span><h2>${s.producto_nombre}</h2><p>${date(s.fecha_solicitud)} · ${money(s.monto_solicitado)}</p></div><span class="badge ${badgeClass(s.estado_solicitud)}">${statusLabel(s.estado_solicitud)}</span></div><button class="btn btn--light" data-request="${s.id_solicitud_credito}">Ver seguimiento</button></article>`).join("")
+    : window.sgcfUI.empty("No tienes solicitudes registradas.");
 
-document.addEventListener("DOMContentLoaded",async()=>{document.getElementById("newRequestButton")?.addEventListener("click",()=>showForm(true));document.getElementById("cancelRequestButton")?.addEventListener("click",()=>showForm(false));document.getElementById("newRequestForm")?.addEventListener("submit",submit);try{const [portal,products]=await Promise.all([window.sgcfApi("/portal/me"),window.sgcfApi("/productos-credito")]);requestState.portal=portal.data;requestState.products=products.data||[];fillProducts();renderRequests();}catch(error){if(error.status===401)window.location.href="../auth/login.html";else feedback("error",error.message);}});
+  document.querySelectorAll("[data-request]").forEach((button) => button.addEventListener("click", () => {
+    sessionStorage.setItem("sgcf-client-request-id", button.dataset.request);
+    window.location.href = "./solicitud-detalle.html";
+  }));
+}
+
+function openDialog() {
+  document.getElementById("newRequestDialog").classList.add("is-open");
+}
+function closeDialog() {
+  document.getElementById("newRequestDialog").classList.remove("is-open");
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const catalog = (await window.sgcfApi("/client/products")).data.catalog;
+  products = catalog;
+  document.getElementById("requestProduct").innerHTML = `<option value="">Selecciona un producto</option>${catalog.map((p) => `<option value="${p.id_producto_credito}">${p.nombre}</option>`).join("")}`;
+  await loadRequests();
+
+  document.getElementById("newRequestButton").addEventListener("click", openDialog);
+  document.getElementById("closeNewRequest").addEventListener("click", closeDialog);
+  document.getElementById("newRequestForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    try {
+      const result = await window.sgcfApi("/client/requests", {
+        method: "POST",
+        body: JSON.stringify({
+          id_producto_credito: Number(document.getElementById("requestProduct").value),
+          monto_solicitado: Number(document.getElementById("requestAmount").value),
+          plazo_solicitado_meses: Number(document.getElementById("requestTerm").value),
+          finalidad_credito: document.getElementById("requestPurpose").value
+        })
+      });
+      window.sgcfUI.showFeedback("requestFeedback", "success", `${result.message} ${result.data.numero_solicitud}`);
+      event.target.reset();
+      await loadRequests();
+      setTimeout(closeDialog, 650);
+    } catch (error) {
+      window.sgcfUI.showFeedback("requestFeedback", "error", error.message);
+    }
+  });
+});
